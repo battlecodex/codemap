@@ -1,0 +1,8 @@
+PASS canonical skill
+PASS claude-code metadata, layout, quick, deep, update, index, verify, diff, viewer and export
+PASS codex metadata, layout, quick, deep, update, index, verify, diff, viewer and export
+PASS antigravity metadata, layout, quick, deep, update, index, verify, diff, viewer and export
+PASS kiro metadata, layout, quick, deep, update, index, verify, diff, viewer and export
+PASS opencode metadata, layout, quick, deep, update, index, verify, diff, viewer and export
+PASS hermes metadata, layout, quick, deep, update, index, verify, diff, viewer and export
+PASS six matching graph digests, unchanged synthetic input

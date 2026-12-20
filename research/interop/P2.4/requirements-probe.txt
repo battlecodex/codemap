@@ -1,0 +1,14 @@
+# Upstream provenance for the stored AST fixtures only. Not a runtime dependency.
+# https://pypi.org/project/graphifyy/0.9.131/ and https://github.com/Graphify-Labs/graphify
+# Inspected distribution metadata: Apache-2.0. NOTICE also identifies prior MIT contributions.
+# Preserve NOTICE and LICENSE-MIT for redistribution review. No upstream implementation is bundled.
+# CPython 3.12 Linux x86_64 only. Optional isolated AST experiment, use --no-deps.
+graphifyy==0.9.131 --hash=sha256:98e332a6fa186c24e631c084f8d3525c87f5d429b5f6cc6ccd168a04ab8b24b0
+networkx==3.7 --hash=sha256:e3fd2c13a7814cee3746340d8d7f8598a67f16a58bf47fb7f8793fab6efca1b0
+numpy==2.5.5 --hash=sha256:704d819265e5d1064d932968e9ee85fff2103ccc78c05b878c06943ba27b8507
+pyyaml==6.0.5 --hash=sha256:16aa9de7f6e3f71936a4bd131b00fe968a35c5964ae7a2af6395c69686860426
+rapidfuzz==4.0.1 --hash=sha256:af16996530786497938b279207f8648975d67568b0f96b805df29c22d6698be7
+tree_sitter_javascript==0.25.0 --hash=sha256:9dc04ba91fc8583344e57c1f1ed5b2c97ecaaf47480011b92fbeab8dda96db75
+tree_sitter_python==0.25.0 --hash=sha256:86f118e5eecad616ecdb81d171a36dde9bef5a0b21ed71ea9c3e390813c3baf5
+tree_sitter_typescript==0.23.2 --hash=sha256:e96d36b85bcacdeb8ff5c2618d75593ef12ebaf1b4eace3477e2bdb2abb1752c
+tree_sitter==0.25.2 --hash=sha256:b43a9e4c89d4d0839de27cd4d6902d33396de700e9ff4c5ab7631f277a85ead9

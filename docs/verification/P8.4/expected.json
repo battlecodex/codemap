@@ -1,0 +1,39 @@
+{
+  "deep_graph": "d8b336dbcba77a1c2f4218e46f33d80026d1ea26ed7c2276144fb8a86a9389a2",
+  "diff": "d2add7b93af35d61fd5dc9fec92e74f177557b28d038bc2168780254d78460c9",
+  "flow": "f3d71169b7913ec1160d81a54128ffb8faa39990856f4ec963f806b598c97d69",
+  "structural": [
+    {
+      "files": "bafd9650c56501d07d2436b123faa82804011c72dd63dd5381f50fcbaccd6892",
+      "graph": "43bae9b9cfb4e14dd43c378a77f7ffde09bb000de29e9d905ef0e3e567d17861",
+      "mode": "full",
+      "parsed": 5,
+      "snapshot": "S001",
+      "stage": "A"
+    },
+    {
+      "files": "76e6c23b287ce58c1c8e66f05888d0499fb2618208860976e32efca3041468ae",
+      "graph": "97742b398c78f304e56739329218f063a1d0e842ccfc611c8e9520a406033c8c",
+      "mode": "incremental",
+      "parsed": 2,
+      "snapshot": "S002",
+      "stage": "B"
+    },
+    {
+      "files": "ac95ef5a916078be8c6e589b86058fa85b08eff435db60bc43bc3d3db2181c7c",
+      "graph": "ce1897f4777e2261d9542a995b8c431b8ea6939475fdcbc81a1abe75ed53df59",
+      "mode": "incremental",
+      "parsed": 3,
+      "snapshot": "S003",
+      "stage": "C"
+    },
+    {
+      "files": "ac95ef5a916078be8c6e589b86058fa85b08eff435db60bc43bc3d3db2181c7c",
+      "graph": "ce1897f4777e2261d9542a995b8c431b8ea6939475fdcbc81a1abe75ed53df59",
+      "mode": "reuse",
+      "parsed": 0,
+      "snapshot": "S004",
+      "stage": "C"
+    }
+  ]
+}

@@ -1,0 +1,63 @@
+Windows AMD64 3.12.10
+PASS clean input files 60 no prebuilt packages
+Built 6 packages and manifest.json
+PASS tree-sitter 0.27.0 license SHA-256 (LF) 1af0790543fffac99dd3bd290bf83ca963f4f8029065eb6f35638f4df863ae8e
+PASS tree-sitter-typescript 0.23.2 license SHA-256 (LF) 49bf33cf78ef5897e4e161ce1517df7de1ae5042a65b6bcfd44401e0fc606559
+PASS claude-code 52 members, MIT license, notices, manifest and trusted rebuild
+PASS codex 53 members, MIT license, notices, manifest and trusted rebuild
+PASS antigravity 52 members, MIT license, notices, manifest and trusted rebuild
+PASS kiro 52 members, MIT license, notices, manifest and trusted rebuild
+PASS opencode 53 members, MIT license, notices, manifest and trusted rebuild
+PASS hermes 52 members, MIT license, notices, manifest and trusted rebuild
+PASS six local dist packages installed in one synthetic home
+PASS removed antigravity remaining skills 5
+PASS removed claude-code remaining skills 4
+PASS removed codex remaining skills 3
+PASS removed hermes remaining skills 2
+PASS removed kiro remaining skills 1
+PASS removed opencode remaining skills 0
+PASS no files left in synthetic home
+PASS adapter claude-code read
+PASS adapter claude-code update
+PASS adapter claude-code history
+PASS adapter claude-code diff S001 S002
+PASS adapter claude-code flow "Board" --at S002
+PASS adapter claude-code architecture --at S002
+PASS adapter codex read
+PASS adapter codex update
+PASS adapter codex history
+PASS adapter codex diff S001 S002
+PASS adapter codex flow "Board" --at S002
+PASS adapter codex architecture --at S002
+PASS adapter antigravity read
+PASS adapter antigravity update
+PASS adapter antigravity history
+PASS adapter antigravity diff S001 S002
+PASS adapter antigravity flow "Board" --at S002
+PASS adapter antigravity architecture --at S002
+PASS adapter kiro read
+PASS adapter kiro update
+PASS adapter kiro history
+PASS adapter kiro diff S001 S002
+PASS adapter kiro flow "Board" --at S002
+PASS adapter kiro architecture --at S002
+PASS adapter opencode read
+PASS adapter opencode update
+PASS adapter opencode history
+PASS adapter opencode diff S001 S002
+PASS adapter opencode flow "Board" --at S002
+PASS adapter opencode architecture --at S002
+PASS adapter hermes read
+PASS adapter hermes update
+PASS adapter hermes history
+PASS adapter hermes diff S001 S002
+PASS adapter hermes flow "Board" --at S002
+PASS adapter hermes architecture --at S002
+PASS adapter claude-code read
+PASS adapter codex update
+PASS adapter antigravity history
+PASS adapter kiro diff S001 S002
+PASS adapter opencode flow "Board" --at S002
+PASS adapter hermes architecture --at S002
+Matches P9.3 Windows manifest including digests True
+PASS clean package rehearsal, seconds 129.81

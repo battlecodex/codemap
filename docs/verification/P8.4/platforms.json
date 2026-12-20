@@ -1,0 +1,20 @@
+[
+  {
+    "fingerprint": "1e6152a3a8dc086f8f13cd1e6ab1c6ccf1037e093eeab944a9bbde1ef4eee891",
+    "machine": "AMD64",
+    "python": "3.12.10",
+    "release": "11",
+    "sqlite": "3.49.1",
+    "status": "PASS",
+    "system": "Windows"
+  },
+  {
+    "fingerprint": "1e6152a3a8dc086f8f13cd1e6ab1c6ccf1037e093eeab944a9bbde1ef4eee891",
+    "machine": "x86_64",
+    "python": "3.12.15",
+    "release": "6.18.58.1-microsoft-standard-WSL2",
+    "sqlite": "3.46.1",
+    "status": "PASS",
+    "system": "Linux"
+  }
+]

@@ -1,0 +1,1135 @@
+{
+  "growth": {
+    "index_delta": 163840,
+    "metadata_delta": 128114,
+    "updates": 100,
+    "wall_ms": {
+      "max": 2667.581,
+      "median": 1131.562,
+      "min": 677.02
+    }
+  },
+  "independent_controls": 60,
+  "inventory_fraction": {
+    "cold": 0.696587,
+    "leaf": 0.719606,
+    "noop": 0.73665
+  },
+  "leaf_over_cold": 0.851063,
+  "rounds_per_size": 5,
+  "samples": 135,
+  "schema": 1,
+  "sizes": {
+    "100": {
+      "cold": {
+        "ai_calls": {
+          "max": 0,
+          "median": 0,
+          "min": 0
+        },
+        "context_bytes": {
+          "max": 3999,
+          "median": 3999,
+          "min": 3999
+        },
+        "fact_differences": {
+          "max": 0,
+          "median": 0,
+          "min": 0
+        },
+        "index_bytes": {
+          "max": 913408,
+          "median": 913408,
+          "min": 913408
+        },
+        "parsed": {
+          "max": 100,
+          "median": 100,
+          "min": 100
+        },
+        "peak_bytes": {
+          "max": 34050048,
+          "median": 33583104,
+          "min": 33218560
+        },
+        "read_bytes": {
+          "max": 2740945,
+          "median": 2740945,
+          "min": 2740945
+        },
+        "wall_ms": {
+          "max": 1450.367,
+          "median": 1200.17,
+          "min": 1027.65
+        }
+      },
+      "diff": {
+        "ai_calls": {
+          "max": 0,
+          "median": 0,
+          "min": 0
+        },
+        "context_bytes": {
+          "max": 1721,
+          "median": 1721,
+          "min": 1721
+        },
+        "index_bytes": {
+          "max": 2797568,
+          "median": 2797568,
+          "min": 2797568
+        },
+        "parsed": {
+          "max": 0,
+          "median": 0,
+          "min": 0
+        },
+        "peak_bytes": {
+          "max": 27246592,
+          "median": 26886144,
+          "min": 26513408
+        },
+        "read_bytes": {
+          "max": 2516298,
+          "median": 2516298,
+          "min": 2516298
+        },
+        "wall_ms": {
+          "max": 547.844,
+          "median": 420.275,
+          "min": 323.148
+        }
+      },
+      "global": {
+        "ai_calls": {
+          "max": 0,
+          "median": 0,
+          "min": 0
+        },
+        "context_bytes": {
+          "max": 4202,
+          "median": 4201,
+          "min": 4201
+        },
+        "fact_differences": {
+          "max": 0,
+          "median": 0,
+          "min": 0
+        },
+        "index_bytes": {
+          "max": 2797568,
+          "median": 2797568,
+          "min": 2797568
+        },
+        "parsed": {
+          "max": 100,
+          "median": 100,
+          "min": 100
+        },
+        "peak_bytes": {
+          "max": 35201024,
+          "median": 34975744,
+          "min": 34795520
+        },
+        "read_bytes": {
+          "max": 4120797,
+          "median": 4120797,
+          "min": 4120797
+        },
+        "wall_ms": {
+          "max": 1764.819,
+          "median": 1311.892,
+          "min": 924.621
+        }
+      },
+      "hub": {
+        "ai_calls": {
+          "max": 0,
+          "median": 0,
+          "min": 0
+        },
+        "context_bytes": {
+          "max": 4556,
+          "median": 4555,
+          "min": 4555
+        },
+        "fact_differences": {
+          "max": 0,
+          "median": 0,
+          "min": 0
+        },
+        "index_bytes": {
+          "max": 2322432,
+          "median": 2322432,
+          "min": 2322432
+        },
+        "parsed": {
+          "max": 1,
+          "median": 1,
+          "min": 1
+        },
+        "peak_bytes": {
+          "max": 36823040,
+          "median": 36605952,
+          "min": 36556800
+        },
+        "read_bytes": {
+          "max": 4112881,
+          "median": 4112881,
+          "min": 4112881
+        },
+        "wall_ms": {
+          "max": 1778.236,
+          "median": 1279.862,
+          "min": 1057.94
+        }
+      },
+      "leaf": {
+        "ai_calls": {
+          "max": 0,
+          "median": 0,
+          "min": 0
+        },
+        "context_bytes": {
+          "max": 4354,
+          "median": 4354,
+          "min": 4354
+        },
+        "fact_differences": {
+          "max": 0,
+          "median": 0,
+          "min": 0
+        },
+        "index_bytes": {
+          "max": 1380352,
+          "median": 1380352,
+          "min": 1380352
+        },
+        "parsed": {
+          "max": 1,
+          "median": 1,
+          "min": 1
+        },
+        "peak_bytes": {
+          "max": 36605952,
+          "median": 36356096,
+          "min": 36061184
+        },
+        "read_bytes": {
+          "max": 4112865,
+          "median": 4112865,
+          "min": 4112865
+        },
+        "wall_ms": {
+          "max": 1414.624,
+          "median": 1030.401,
+          "min": 890.585
+        }
+      },
+      "noop": {
+        "ai_calls": {
+          "max": 0,
+          "median": 0,
+          "min": 0
+        },
+        "context_bytes": {
+          "max": 4351,
+          "median": 4351,
+          "min": 4351
+        },
+        "fact_differences": {
+          "max": 0,
+          "median": 0,
+          "min": 0
+        },
+        "index_bytes": {
+          "max": 913408,
+          "median": 913408,
+          "min": 913408
+        },
+        "parsed": {
+          "max": 0,
+          "median": 0,
+          "min": 0
+        },
+        "peak_bytes": {
+          "max": 35704832,
+          "median": 35336192,
+          "min": 35180544
+        },
+        "read_bytes": {
+          "max": 4571261,
+          "median": 4571261,
+          "min": 4571261
+        },
+        "wall_ms": {
+          "max": 1397.279,
+          "median": 1167.901,
+          "min": 916.885
+        }
+      },
+      "percent": {
+        "ai_calls": {
+          "max": 0,
+          "median": 0,
+          "min": 0
+        },
+        "context_bytes": {
+          "max": 4354,
+          "median": 4354,
+          "min": 4354
+        },
+        "fact_differences": {
+          "max": 0,
+          "median": 0,
+          "min": 0
+        },
+        "index_bytes": {
+          "max": 1847296,
+          "median": 1847296,
+          "min": 1847296
+        },
+        "parsed": {
+          "max": 1,
+          "median": 1,
+          "min": 1
+        },
+        "peak_bytes": {
+          "max": 36687872,
+          "median": 36343808,
+          "min": 35979264
+        },
+        "read_bytes": {
+          "max": 4112873,
+          "median": 4112873,
+          "min": 4112873
+        },
+        "wall_ms": {
+          "max": 1611.262,
+          "median": 1220.643,
+          "min": 969.738
+        }
+      },
+      "reread": {
+        "ai_calls": {
+          "max": 0,
+          "median": 0,
+          "min": 0
+        },
+        "context_bytes": {
+          "max": 4313,
+          "median": 4313,
+          "min": 4313
+        },
+        "fact_differences": {
+          "max": 0,
+          "median": 0,
+          "min": 0
+        },
+        "index_bytes": {
+          "max": 913408,
+          "median": 913408,
+          "min": 913408
+        },
+        "parsed": {
+          "max": 100,
+          "median": 100,
+          "min": 100
+        },
+        "peak_bytes": {
+          "max": 35553280,
+          "median": 35258368,
+          "min": 35102720
+        },
+        "read_bytes": {
+          "max": 4571261,
+          "median": 4571261,
+          "min": 4571261
+        },
+        "wall_ms": {
+          "max": 1334.293,
+          "median": 1222.628,
+          "min": 938.117
+        }
+      },
+      "show": {
+        "ai_calls": {
+          "max": 0,
+          "median": 0,
+          "min": 0
+        },
+        "context_bytes": {
+          "max": 1767,
+          "median": 1767,
+          "min": 1767
+        },
+        "index_bytes": {
+          "max": 2797568,
+          "median": 2797568,
+          "min": 2797568
+        },
+        "parsed": {
+          "max": 0,
+          "median": 0,
+          "min": 0
+        },
+        "peak_bytes": {
+          "max": 26415104,
+          "median": 26148864,
+          "min": 25972736
+        },
+        "read_bytes": {
+          "max": 2045606,
+          "median": 2045606,
+          "min": 2045606
+        },
+        "wall_ms": {
+          "max": 459.051,
+          "median": 322.017,
+          "min": 291.895
+        }
+      }
+    },
+    "1000": {
+      "cold": {
+        "ai_calls": {
+          "max": 0,
+          "median": 0,
+          "min": 0
+        },
+        "context_bytes": {
+          "max": 4011,
+          "median": 4011,
+          "min": 4011
+        },
+        "fact_differences": {
+          "max": 0,
+          "median": 0,
+          "min": 0
+        },
+        "index_bytes": {
+          "max": 8605696,
+          "median": 8605696,
+          "min": 8605696
+        },
+        "parsed": {
+          "max": 1000,
+          "median": 1000,
+          "min": 1000
+        },
+        "peak_bytes": {
+          "max": 73195520,
+          "median": 73043968,
+          "min": 72355840
+        },
+        "read_bytes": {
+          "max": 3012937,
+          "median": 3012937,
+          "min": 3012937
+        },
+        "wall_ms": {
+          "max": 6364.728,
+          "median": 5382.664,
+          "min": 4156.959
+        }
+      },
+      "diff": {
+        "ai_calls": {
+          "max": 0,
+          "median": 0,
+          "min": 0
+        },
+        "context_bytes": {
+          "max": 1991,
+          "median": 1991,
+          "min": 1991
+        },
+        "index_bytes": {
+          "max": 27136000,
+          "median": 27136000,
+          "min": 27136000
+        },
+        "parsed": {
+          "max": 0,
+          "median": 0,
+          "min": 0
+        },
+        "peak_bytes": {
+          "max": 59252736,
+          "median": 59039744,
+          "min": 58437632
+        },
+        "read_bytes": {
+          "max": 10835970,
+          "median": 10835970,
+          "min": 10835970
+        },
+        "wall_ms": {
+          "max": 974.578,
+          "median": 851.219,
+          "min": 543.746
+        }
+      },
+      "global": {
+        "ai_calls": {
+          "max": 0,
+          "median": 0,
+          "min": 0
+        },
+        "context_bytes": {
+          "max": 4214,
+          "median": 4214,
+          "min": 4214
+        },
+        "fact_differences": {
+          "max": 0,
+          "median": 0,
+          "min": 0
+        },
+        "index_bytes": {
+          "max": 27136000,
+          "median": 27136000,
+          "min": 27136000
+        },
+        "parsed": {
+          "max": 1000,
+          "median": 1000,
+          "min": 1000
+        },
+        "peak_bytes": {
+          "max": 81858560,
+          "median": 81608704,
+          "min": 81354752
+        },
+        "read_bytes": {
+          "max": 16312917,
+          "median": 16312917,
+          "min": 16312917
+        },
+        "wall_ms": {
+          "max": 6514.546,
+          "median": 5131.453,
+          "min": 4611.65
+        }
+      },
+      "hub": {
+        "ai_calls": {
+          "max": 0,
+          "median": 0,
+          "min": 0
+        },
+        "context_bytes": {
+          "max": 4570,
+          "median": 4570,
+          "min": 4570
+        },
+        "fact_differences": {
+          "max": 0,
+          "median": 0,
+          "min": 0
+        },
+        "index_bytes": {
+          "max": 22499328,
+          "median": 22499328,
+          "min": 22499328
+        },
+        "parsed": {
+          "max": 1,
+          "median": 1,
+          "min": 1
+        },
+        "peak_bytes": {
+          "max": 87482368,
+          "median": 87322624,
+          "min": 86827008
+        },
+        "read_bytes": {
+          "max": 20195853,
+          "median": 20195853,
+          "min": 20195853
+        },
+        "wall_ms": {
+          "max": 5682.018,
+          "median": 5051.313,
+          "min": 4194.768
+        }
+      },
+      "leaf": {
+        "ai_calls": {
+          "max": 0,
+          "median": 0,
+          "min": 0
+        },
+        "context_bytes": {
+          "max": 4367,
+          "median": 4367,
+          "min": 4367
+        },
+        "fact_differences": {
+          "max": 0,
+          "median": 0,
+          "min": 0
+        },
+        "index_bytes": {
+          "max": 13234176,
+          "median": 13234176,
+          "min": 13234176
+        },
+        "parsed": {
+          "max": 1,
+          "median": 1,
+          "min": 1
+        },
+        "peak_bytes": {
+          "max": 87932928,
+          "median": 87506944,
+          "min": 87453696
+        },
+        "read_bytes": {
+          "max": 20187573,
+          "median": 20187573,
+          "min": 20187573
+        },
+        "wall_ms": {
+          "max": 6615.72,
+          "median": 5100.354,
+          "min": 4649.381
+        }
+      },
+      "noop": {
+        "ai_calls": {
+          "max": 0,
+          "median": 0,
+          "min": 0
+        },
+        "context_bytes": {
+          "max": 4364,
+          "median": 4364,
+          "min": 4364
+        },
+        "fact_differences": {
+          "max": 0,
+          "median": 0,
+          "min": 0
+        },
+        "index_bytes": {
+          "max": 8605696,
+          "median": 8605696,
+          "min": 8605696
+        },
+        "parsed": {
+          "max": 0,
+          "median": 0,
+          "min": 0
+        },
+        "peak_bytes": {
+          "max": 84742144,
+          "median": 84389888,
+          "min": 82538496
+        },
+        "read_bytes": {
+          "max": 24770989,
+          "median": 24770989,
+          "min": 24770989
+        },
+        "wall_ms": {
+          "max": 6464.417,
+          "median": 4304.721,
+          "min": 4213.05
+        }
+      },
+      "percent": {
+        "ai_calls": {
+          "max": 0,
+          "median": 0,
+          "min": 0
+        },
+        "context_bytes": {
+          "max": 4370,
+          "median": 4370,
+          "min": 4370
+        },
+        "fact_differences": {
+          "max": 0,
+          "median": 0,
+          "min": 0
+        },
+        "index_bytes": {
+          "max": 17862656,
+          "median": 17862656,
+          "min": 17862656
+        },
+        "parsed": {
+          "max": 10,
+          "median": 10,
+          "min": 10
+        },
+        "peak_bytes": {
+          "max": 87678976,
+          "median": 87609344,
+          "min": 86880256
+        },
+        "read_bytes": {
+          "max": 20195845,
+          "median": 20195845,
+          "min": 20195845
+        },
+        "wall_ms": {
+          "max": 5888.679,
+          "median": 4872.156,
+          "min": 4203.024
+        }
+      },
+      "reread": {
+        "ai_calls": {
+          "max": 0,
+          "median": 0,
+          "min": 0
+        },
+        "context_bytes": {
+          "max": 4325,
+          "median": 4325,
+          "min": 4325
+        },
+        "fact_differences": {
+          "max": 0,
+          "median": 0,
+          "min": 0
+        },
+        "index_bytes": {
+          "max": 8605696,
+          "median": 8605696,
+          "min": 8605696
+        },
+        "parsed": {
+          "max": 1000,
+          "median": 1000,
+          "min": 1000
+        },
+        "peak_bytes": {
+          "max": 79601664,
+          "median": 78983168,
+          "min": 78729216
+        },
+        "read_bytes": {
+          "max": 20867501,
+          "median": 20867501,
+          "min": 20867501
+        },
+        "wall_ms": {
+          "max": 6781.032,
+          "median": 5044.721,
+          "min": 4782.873
+        }
+      },
+      "show": {
+        "ai_calls": {
+          "max": 0,
+          "median": 0,
+          "min": 0
+        },
+        "context_bytes": {
+          "max": 1779,
+          "median": 1779,
+          "min": 1779
+        },
+        "index_bytes": {
+          "max": 27136000,
+          "median": 27136000,
+          "min": 27136000
+        },
+        "parsed": {
+          "max": 0,
+          "median": 0,
+          "min": 0
+        },
+        "peak_bytes": {
+          "max": 45715456,
+          "median": 45494272,
+          "min": 45056000
+        },
+        "read_bytes": {
+          "max": 6203394,
+          "median": 6203394,
+          "min": 6203394
+        },
+        "wall_ms": {
+          "max": 594.918,
+          "median": 452.073,
+          "min": 342.691
+        }
+      }
+    },
+    "10000": {
+      "cold": {
+        "ai_calls": {
+          "max": 0,
+          "median": 0,
+          "min": 0
+        },
+        "context_bytes": {
+          "max": 4023,
+          "median": 4023,
+          "min": 4023
+        },
+        "fact_differences": {
+          "max": 0,
+          "median": 0,
+          "min": 0
+        },
+        "index_bytes": {
+          "max": 85561344,
+          "median": 85561344,
+          "min": 85561344
+        },
+        "parsed": {
+          "max": 10000,
+          "median": 10000,
+          "min": 10000
+        },
+        "peak_bytes": {
+          "max": 429707264,
+          "median": 428908544,
+          "min": 427675648
+        },
+        "read_bytes": {
+          "max": 5307539,
+          "median": 5259337,
+          "min": 5259337
+        },
+        "wall_ms": {
+          "max": 70422.622,
+          "median": 55956.704,
+          "min": 43550.443
+        }
+      },
+      "diff": {
+        "ai_calls": {
+          "max": 0,
+          "median": 0,
+          "min": 0
+        },
+        "context_bytes": {
+          "max": 2426,
+          "median": 2426,
+          "min": 2426
+        },
+        "index_bytes": {
+          "max": 270589952,
+          "median": 270589952,
+          "min": 270589952
+        },
+        "parsed": {
+          "max": 0,
+          "median": 0,
+          "min": 0
+        },
+        "peak_bytes": {
+          "max": 380551168,
+          "median": 379891712,
+          "min": 378822656
+        },
+        "read_bytes": {
+          "max": 94087170,
+          "median": 94087170,
+          "min": 94087170
+        },
+        "wall_ms": {
+          "max": 4371.21,
+          "median": 4167.594,
+          "min": 3930.317
+        }
+      },
+      "global": {
+        "ai_calls": {
+          "max": 0,
+          "median": 0,
+          "min": 0
+        },
+        "context_bytes": {
+          "max": 4227,
+          "median": 4227,
+          "min": 4227
+        },
+        "fact_differences": {
+          "max": 0,
+          "median": 0,
+          "min": 0
+        },
+        "index_bytes": {
+          "max": 270589952,
+          "median": 270589952,
+          "min": 270589952
+        },
+        "parsed": {
+          "max": 10000,
+          "median": 10000,
+          "min": 10000
+        },
+        "peak_bytes": {
+          "max": 522469376,
+          "median": 521687040,
+          "min": 520515584
+        },
+        "read_bytes": {
+          "max": 137429103,
+          "median": 137380901,
+          "min": 137380901
+        },
+        "wall_ms": {
+          "max": 92995.616,
+          "median": 49210.19,
+          "min": 45501.013
+        }
+      },
+      "hub": {
+        "ai_calls": {
+          "max": 0,
+          "median": 0,
+          "min": 0
+        },
+        "context_bytes": {
+          "max": 4585,
+          "median": 4585,
+          "min": 4585
+        },
+        "fact_differences": {
+          "max": 0,
+          "median": 0,
+          "min": 0
+        },
+        "index_bytes": {
+          "max": 224329728,
+          "median": 224329728,
+          "min": 224329728
+        },
+        "parsed": {
+          "max": 1,
+          "median": 1,
+          "min": 1
+        },
+        "peak_bytes": {
+          "max": 587554816,
+          "median": 587046912,
+          "min": 586539008
+        },
+        "read_bytes": {
+          "max": 176648231,
+          "median": 176600029,
+          "min": 176600029
+        },
+        "wall_ms": {
+          "max": 98007.18,
+          "median": 40256.544,
+          "min": 37883.272
+        }
+      },
+      "leaf": {
+        "ai_calls": {
+          "max": 0,
+          "median": 0,
+          "min": 0
+        },
+        "context_bytes": {
+          "max": 4380,
+          "median": 4380,
+          "min": 4380
+        },
+        "fact_differences": {
+          "max": 0,
+          "median": 0,
+          "min": 0
+        },
+        "index_bytes": {
+          "max": 131817472,
+          "median": 131817472,
+          "min": 131817472
+        },
+        "parsed": {
+          "max": 1,
+          "median": 1,
+          "min": 1
+        },
+        "peak_bytes": {
+          "max": 588464128,
+          "median": 588021760,
+          "min": 587837440
+        },
+        "read_bytes": {
+          "max": 176618751,
+          "median": 176604607,
+          "min": 176570549
+        },
+        "wall_ms": {
+          "max": 81591.677,
+          "median": 47622.679,
+          "min": 33852.237
+        }
+      },
+      "noop": {
+        "ai_calls": {
+          "max": 0,
+          "median": 0,
+          "min": 0
+        },
+        "context_bytes": {
+          "max": 4377,
+          "median": 4377,
+          "min": 4377
+        },
+        "fact_differences": {
+          "max": 0,
+          "median": 0,
+          "min": 0
+        },
+        "index_bytes": {
+          "max": 85561344,
+          "median": 85561344,
+          "min": 85561344
+        },
+        "parsed": {
+          "max": 0,
+          "median": 0,
+          "min": 0
+        },
+        "peak_bytes": {
+          "max": 528777216,
+          "median": 527269888,
+          "min": 525582336
+        },
+        "read_bytes": {
+          "max": 222833911,
+          "median": 222833911,
+          "min": 222785709
+        },
+        "wall_ms": {
+          "max": 81219.696,
+          "median": 46394.606,
+          "min": 34060.554
+        }
+      },
+      "percent": {
+        "ai_calls": {
+          "max": 0,
+          "median": 0,
+          "min": 0
+        },
+        "context_bytes": {
+          "max": 4386,
+          "median": 4386,
+          "min": 4386
+        },
+        "fact_differences": {
+          "max": 0,
+          "median": 0,
+          "min": 0
+        },
+        "index_bytes": {
+          "max": 178069504,
+          "median": 178069504,
+          "min": 178069504
+        },
+        "parsed": {
+          "max": 100,
+          "median": 100,
+          "min": 100
+        },
+        "peak_bytes": {
+          "max": 589197312,
+          "median": 588857344,
+          "min": 587202560
+        },
+        "read_bytes": {
+          "max": 176629983,
+          "median": 176595925,
+          "min": 176595925
+        },
+        "wall_ms": {
+          "max": 80633.922,
+          "median": 43059.247,
+          "min": 35236.477
+        }
+      },
+      "reread": {
+        "ai_calls": {
+          "max": 0,
+          "median": 0,
+          "min": 0
+        },
+        "context_bytes": {
+          "max": 4337,
+          "median": 4337,
+          "min": 4337
+        },
+        "fact_differences": {
+          "max": 0,
+          "median": 0,
+          "min": 0
+        },
+        "index_bytes": {
+          "max": 85561344,
+          "median": 85561344,
+          "min": 85561344
+        },
+        "parsed": {
+          "max": 10000,
+          "median": 10000,
+          "min": 10000
+        },
+        "peak_bytes": {
+          "max": 472285184,
+          "median": 472113152,
+          "min": 470540288
+        },
+        "read_bytes": {
+          "max": 183594231,
+          "median": 183580087,
+          "min": 183546029
+        },
+        "wall_ms": {
+          "max": 74907.817,
+          "median": 61163.854,
+          "min": 44547.253
+        }
+      },
+      "show": {
+        "ai_calls": {
+          "max": 0,
+          "median": 0,
+          "min": 0
+        },
+        "context_bytes": {
+          "max": 1782,
+          "median": 1782,
+          "min": 1782
+        },
+        "index_bytes": {
+          "max": 270589952,
+          "median": 270589952,
+          "min": 270589952
+        },
+        "parsed": {
+          "max": 0,
+          "median": 0,
+          "min": 0
+        },
+        "peak_bytes": {
+          "max": 246878208,
+          "median": 245641216,
+          "min": 245276672
+        },
+        "read_bytes": {
+          "max": 47826946,
+          "median": 47826946,
+          "min": 47826946
+        },
+        "wall_ms": {
+          "max": 2865.486,
+          "median": 2206.265,
+          "min": 1752.051
+        }
+      }
+    }
+  },
+  "target_met": false
+}

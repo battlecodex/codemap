@@ -1,0 +1,39 @@
+--native claude-code
+PASS native-tool claude-code read
+PASS native-tool claude-code update
+PASS native-tool claude-code history
+PASS native-tool claude-code diff S001 S002
+PASS native-tool claude-code flow "Board" --at S002
+PASS native-tool claude-code architecture --at S002
+
+--native antigravity
+PASS native-tool antigravity read
+PASS native-tool antigravity update
+PASS native-tool antigravity history
+PASS native-tool antigravity diff S001 S002
+PASS native-tool antigravity flow "Board" --at S002
+PASS native-tool antigravity architecture --at S002
+
+--native opencode
+PASS native-tool opencode read
+PASS native-tool opencode update
+PASS native-tool opencode history
+PASS native-tool opencode diff S001 S002
+PASS native-tool opencode flow "Board" --at S002
+PASS native-tool opencode architecture --at S002
+
+--native hermes
+PASS native-tool hermes read
+PASS native-tool hermes update
+PASS native-tool hermes history
+PASS native-tool hermes diff S001 S002
+PASS native-tool hermes flow "Board" --at S002
+PASS native-tool hermes architecture --at S002
+
+--native codex antigravity opencode claude-code
+PASS native-tool codex read
+PASS native-tool antigravity update
+PASS native-tool opencode history
+PASS native-tool claude-code diff S001 S002
+PASS native-tool codex flow "Board" --at S002
+PASS native-tool antigravity architecture --at S002

@@ -1,0 +1,13 @@
+test_clean_reinstall_uninstall (test_install.InstallationTests.test_clean_reinstall_uninstall) ... ok
+test_damaged_package_and_linked_files (test_install.InstallationTests.test_damaged_package_and_linked_files) ... ok
+test_failed_second_publish_restores_skill_and_command (test_install.InstallationTests.test_failed_second_publish_restores_skill_and_command) ... ok
+test_ignore_unowned_contents_and_missing_files (test_install.InstallationTests.test_ignore_unowned_contents_and_missing_files) ... ok
+test_interrupted_transaction_and_redirected_parent (test_install.InstallationTests.test_interrupted_transaction_and_redirected_parent) ... ok
+test_opencode_command_and_additions (test_install.InstallationTests.test_opencode_command_and_additions) ... ok
+test_unmanaged_names_and_local_edits (test_install.InstallationTests.test_unmanaged_names_and_local_edits) ... ok
+test_upgrade_with_aliases_and_saved_history (test_install.InstallationTests.test_upgrade_with_aliases_and_saved_history) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 66.342s
+
+OK

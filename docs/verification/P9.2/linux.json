@@ -1,0 +1,34 @@
+{
+  "system": "Linux",
+  "machine": "x86_64",
+  "python": "3.12.15",
+  "sqlite": "3.46.1",
+  "parsers": {
+    "tree-sitter": "0.27.0",
+    "tree-sitter-typescript": "0.23.2"
+  },
+  "runs": [
+    {
+      "A": {
+        "wall_ms": 1371.447,
+        "parsed": 5,
+        "reused": 0
+      },
+      "B": {
+        "wall_ms": 1357.766,
+        "parsed": 2,
+        "reused": 4
+      },
+      "C": {
+        "wall_ms": 1542.351,
+        "parsed": 3,
+        "reused": 5
+      }
+    }
+  ],
+  "median_wall_ms": {
+    "A": 1371.447,
+    "B": 1357.766,
+    "C": 1542.351
+  }
+}

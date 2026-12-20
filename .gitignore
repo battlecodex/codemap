@@ -1,0 +1,10 @@
+.venv/
+.p*-probe/
+__pycache__/
+*.pyc
+.example-data/
+/dist/
+/P92-tickets-*/
+/P92-test-*/
+/P94-win-*/
+/P94-clean-*/

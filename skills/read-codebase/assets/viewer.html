@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-@DIGEST@'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Dependency map · Read Codebase</title>
+<style>@STYLE@</style>
+</head>
+<body>
+<header>
+  <svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><path d="M6 7v18M6 16h12q7 0 7-8M6 16h12q7 0 7 8" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="6" cy="7" r="4"/><circle cx="6" cy="25" r="4"/><circle cx="25" cy="7" r="4"/><circle cx="25" cy="25" r="4"/></svg>
+  <strong>Read Codebase</strong><span class="divider"></span><h1>Dependency map</h1>
+  <span id="offline">Offline</span><span id="branch"></span><b id="version"></b>
+</header>
+<main>
+  <section id="workspace" aria-label="Module explorer">
+    <div id="timeline" hidden>
+      <div class="versionRow">
+        <div class="switch" role="group" aria-label="View snapshot or comparison">
+          <button id="side0"></button>
+          <button id="swap" aria-label="Reverse comparison">⇄</button>
+          <button id="side1"></button>
+          <button id="compare">Compare</button>
+        </div>
+        <button id="fileChanges"></button>
+      </div>
+      <div id="legend" role="group" aria-label="Module changes and link legend"></div>
+      <div id="limited" role="status" hidden></div>
+    </div>
+    <div class="toolbar">
+      <label class="search"><i data-icon="search"></i><input type="search" id="search" aria-label="Find a file or symbol" autocapitalize="off" autocomplete="off" placeholder="Find a file or symbol"><kbd>/</kbd></label>
+      <div class="switch" role="group" aria-label="View">
+        <button id="mapMode" aria-pressed="true"><i data-icon="map"></i>Graph</button>
+        <button id="listMode" aria-pressed="false"><i data-icon="list"></i>List</button>
+      </div>
+      <button id="help" title="Keyboard shortcuts" aria-label="Keyboard shortcuts"><i data-icon="keyboard"></i></button>
+    </div>
+    <div id="filters" role="group" aria-label="Filter by estimated layer"></div>
+    <div id="density" hidden>
+      <button id="densityMode"></button>
+      <span id="range" role="status"></span>
+      <button id="previous" aria-label="Previous neighbors">‹</button>
+      <button id="next" aria-label="Next neighbors">›</button>
+    </div>
+    <div id="canvas" aria-label="Dependencies between modules" role="group" tabindex="0">
+      <div id="world"><svg id="links" aria-hidden="true"></svg><div id="nodes"></div></div>
+    </div>
+    <div id="zoom" class="float">
+      <button id="minus" aria-label="Zoom out" title="Zoom out"><i data-icon="minus"></i></button>
+      <output id="scale" aria-label="Zoom"></output>
+      <button id="plus" aria-label="Zoom in" title="Zoom in"><i data-icon="plus"></i></button>
+      <button id="fit" aria-label="Fit graph" title="Fit graph"><i data-icon="fit"></i></button>
+    </div>
+    <div id="list" hidden></div>
+    <div id="empty" hidden><strong id="message"></strong><button id="clear">Clear filters</button></div>
+    <footer><span id="count" role="status"></span><span id="hint">Drag to pan · Scroll to zoom</span></footer>
+  </section>
+  <aside aria-label="Evidence panel" tabindex="-1">
+    <div class="bar"><i data-icon="inspect"></i><h2>Evidence</h2><span id="proofVersion"></span></div>
+    <div id="inspector"></div>
+  </aside>
+</main>
+<dialog aria-labelledby="helpTitle"><button id="close">Close</button><h2 id="helpTitle">Keyboard shortcuts</h2>
+<dl><dt>/</dt><dd>Search modules and symbols</dd><dt>Tab</dt><dd>Move between controls and modules</dd>
+<dt>Enter</dt><dd>Inspect a focused module</dd><dt>Arrow keys</dt><dd>Pan the graph</dd>
+<dt>+ / −</dt><dd>Zoom in or out</dd><dt>0</dt><dd>Fit the graph</dd>
+<dt>L</dt><dd>Switch between graph and list</dd><dt>E</dt><dd>Focus evidence</dd>
+<dt>Esc</dt><dd>Clear search or dismiss help</dd></dl>
+<p>Layers are estimated from folder names. Arrows show inferred dependencies from source to resolved target. Declarations, unknown targets and same-file links stay in the evidence panel. Static evidence does not establish runtime behavior.</p>
+<div id="meta"></div></dialog>
+<dialog id="filesDialog" aria-labelledby="fileTitle">
+  <button id="closeFiles">Close</button><h2 id="fileTitle">File changes</h2>
+  <p id="fileNote"></p><div id="fileRows"></div>
+</dialog>
+<noscript>Enable JavaScript locally or request architecture in Markdown for the text tables.</noscript>
+<script type="application/json" id="snapshot">@DATA@</script>
+<script>@SCRIPT@</script>
+</body>
+</html>

@@ -1,0 +1,102 @@
+{
+  "system": "Windows",
+  "machine": "AMD64",
+  "python": "3.12.10",
+  "sqlite": "3.49.1",
+  "parsers": {
+    "tree-sitter": "0.27.0",
+    "tree-sitter-typescript": "0.23.2"
+  },
+  "runs": [
+    {
+      "A": {
+        "wall_ms": 567.597,
+        "parsed": 5,
+        "reused": 0
+      },
+      "B": {
+        "wall_ms": 776.275,
+        "parsed": 2,
+        "reused": 4
+      },
+      "C": {
+        "wall_ms": 569.182,
+        "parsed": 3,
+        "reused": 5
+      }
+    },
+    {
+      "A": {
+        "wall_ms": 773.792,
+        "parsed": 5,
+        "reused": 0
+      },
+      "B": {
+        "wall_ms": 657.325,
+        "parsed": 2,
+        "reused": 4
+      },
+      "C": {
+        "wall_ms": 595.106,
+        "parsed": 3,
+        "reused": 5
+      }
+    },
+    {
+      "A": {
+        "wall_ms": 574.188,
+        "parsed": 5,
+        "reused": 0
+      },
+      "B": {
+        "wall_ms": 733.886,
+        "parsed": 2,
+        "reused": 4
+      },
+      "C": {
+        "wall_ms": 714.993,
+        "parsed": 3,
+        "reused": 5
+      }
+    },
+    {
+      "A": {
+        "wall_ms": 568.534,
+        "parsed": 5,
+        "reused": 0
+      },
+      "B": {
+        "wall_ms": 580.652,
+        "parsed": 2,
+        "reused": 4
+      },
+      "C": {
+        "wall_ms": 721.676,
+        "parsed": 3,
+        "reused": 5
+      }
+    },
+    {
+      "A": {
+        "wall_ms": 860.733,
+        "parsed": 5,
+        "reused": 0
+      },
+      "B": {
+        "wall_ms": 752.149,
+        "parsed": 2,
+        "reused": 4
+      },
+      "C": {
+        "wall_ms": 685.597,
+        "parsed": 3,
+        "reused": 5
+      }
+    }
+  ],
+  "median_wall_ms": {
+    "A": 574.188,
+    "B": 733.886,
+    "C": 685.597
+  }
+}

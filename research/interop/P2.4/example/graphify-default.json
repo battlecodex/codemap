@@ -1,0 +1,289 @@
+{
+  "directed": false,
+  "graph": {
+    "graphify_version": "0.9.131",
+    "schema_version": 1
+  },
+  "hyperedges": [],
+  "links": [
+    {
+      "_origin": "ast",
+      "also_seen": [
+        {
+          "confidence": "EXTRACTED",
+          "confidence_score": 1,
+          "source_file": "service/routes.py",
+          "source_location": "L4"
+        }
+      ],
+      "confidence": "EXTRACTED",
+      "confidence_score": 1,
+      "context": "call",
+      "relation": "calls",
+      "source": "service_routes_list_tickets",
+      "source_file": "service/routes.py",
+      "source_location": "L4",
+      "target": "service_store_fetch_rows",
+      "weight": 1
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1,
+      "context": "call",
+      "relation": "calls",
+      "source": "service_routes_dashboard",
+      "source_file": "service/routes.py",
+      "source_location": "L7",
+      "target": "service_routes_list_tickets",
+      "weight": 1
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1,
+      "context": "call",
+      "relation": "calls",
+      "source": "web_board_board",
+      "source_file": "web/Board.tsx",
+      "source_location": "L2",
+      "target": "web_client_loadtickets",
+      "weight": 1
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1,
+      "context": "export",
+      "relation": "re_exports",
+      "source": "web_api",
+      "source_file": "web/api.ts",
+      "source_location": "L1",
+      "target": "web_client",
+      "weight": 1
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1,
+      "context": "import",
+      "relation": "imports",
+      "source": "service_routes",
+      "source_file": "service/routes.py",
+      "source_location": "L1",
+      "target": "service_store_fetch_rows",
+      "weight": 1
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1,
+      "context": "import",
+      "relation": "imports",
+      "source": "web_board",
+      "source_file": "web/Board.tsx",
+      "source_location": "L1",
+      "target": "web_client_loadtickets",
+      "weight": 1
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1,
+      "context": "import",
+      "relation": "imports_from",
+      "source": "service_routes",
+      "source_file": "service/routes.py",
+      "source_location": "L1",
+      "target": "service_store",
+      "weight": 1
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1,
+      "context": "import",
+      "relation": "imports_from",
+      "source": "web_board",
+      "source_file": "web/Board.tsx",
+      "source_location": "L1",
+      "target": "web_api",
+      "weight": 1
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1,
+      "context": "re-export",
+      "relation": "re_exports",
+      "source": "web_api",
+      "source_file": "web/api.ts",
+      "source_location": "L1",
+      "target": "web_client_loadtickets",
+      "weight": 1
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1,
+      "relation": "contains",
+      "source": "service_routes",
+      "source_file": "service/routes.py",
+      "source_location": "L3",
+      "target": "service_routes_list_tickets",
+      "weight": 1
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1,
+      "relation": "contains",
+      "source": "service_routes",
+      "source_file": "service/routes.py",
+      "source_location": "L6",
+      "target": "service_routes_dashboard",
+      "weight": 1
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1,
+      "relation": "contains",
+      "source": "service_store",
+      "source_file": "service/store.py",
+      "source_location": "L1",
+      "target": "service_store_fetch_rows",
+      "weight": 1
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1,
+      "relation": "contains",
+      "source": "web_board",
+      "source_file": "web/Board.tsx",
+      "source_location": "L2",
+      "target": "web_board_board",
+      "weight": 1
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1,
+      "relation": "contains",
+      "source": "web_client",
+      "source_file": "web/client.ts",
+      "source_location": "L1",
+      "target": "web_client_loadtickets",
+      "weight": 1
+    }
+  ],
+  "multigraph": false,
+  "nodes": [
+    {
+      "_callable": true,
+      "_origin": "ast",
+      "community": null,
+      "file_type": "code",
+      "id": "service_routes_dashboard",
+      "label": "dashboard()",
+      "norm_label": "dashboard()",
+      "source_file": "service/routes.py",
+      "source_location": "L6"
+    },
+    {
+      "_callable": true,
+      "_origin": "ast",
+      "community": null,
+      "file_type": "code",
+      "id": "service_routes_list_tickets",
+      "label": "list_tickets()",
+      "norm_label": "list_tickets()",
+      "source_file": "service/routes.py",
+      "source_location": "L3"
+    },
+    {
+      "_callable": true,
+      "_origin": "ast",
+      "community": null,
+      "file_type": "code",
+      "id": "service_store_fetch_rows",
+      "label": "fetch_rows()",
+      "norm_label": "fetch_rows()",
+      "source_file": "service/store.py",
+      "source_location": "L1"
+    },
+    {
+      "_callable": true,
+      "_origin": "ast",
+      "community": null,
+      "file_type": "code",
+      "id": "web_board_board",
+      "label": "Board()",
+      "norm_label": "board()",
+      "source_file": "web/Board.tsx",
+      "source_location": "L2"
+    },
+    {
+      "_callable": true,
+      "_origin": "ast",
+      "community": null,
+      "file_type": "code",
+      "id": "web_client_loadtickets",
+      "label": "loadTickets()",
+      "norm_label": "loadtickets()",
+      "source_file": "web/client.ts",
+      "source_location": "L1"
+    },
+    {
+      "_origin": "ast",
+      "community": null,
+      "file_type": "code",
+      "id": "service_routes",
+      "label": "routes.py",
+      "norm_label": "routes.py",
+      "source_file": "service/routes.py",
+      "source_location": "L1"
+    },
+    {
+      "_origin": "ast",
+      "community": null,
+      "file_type": "code",
+      "id": "service_store",
+      "label": "store.py",
+      "norm_label": "store.py",
+      "source_file": "service/store.py",
+      "source_location": "L1"
+    },
+    {
+      "_origin": "ast",
+      "community": null,
+      "file_type": "code",
+      "id": "web_api",
+      "label": "api.ts",
+      "norm_label": "api.ts",
+      "source_file": "web/api.ts",
+      "source_location": "L1"
+    },
+    {
+      "_origin": "ast",
+      "community": null,
+      "file_type": "code",
+      "id": "web_board",
+      "label": "Board.tsx",
+      "norm_label": "board.tsx",
+      "source_file": "web/Board.tsx",
+      "source_location": "L1"
+    },
+    {
+      "_origin": "ast",
+      "community": null,
+      "file_type": "code",
+      "id": "web_client",
+      "label": "client.ts",
+      "norm_label": "client.ts",
+      "source_file": "web/client.ts",
+      "source_location": "L1"
+    }
+  ]
+}

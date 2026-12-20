@@ -1,0 +1,10 @@
+{"fingerprint": "1e6152a3a8dc086f8f13cd1e6ab1c6ccf1037e093eeab944a9bbde1ef4eee891", "machine": "x86_64", "python": "3.12.15", "release": "6.18.58.1-microsoft-standard-WSL2", "sqlite": "3.46.1", "status": "PASS", "system": "Linux"}
+test_distribution (test_benchmark_repeat.RepeatTests.test_distribution) ... ok
+test_history_growth (test_benchmark_repeat.RepeatTests.test_history_growth) ... skipped 'Windows process counters'
+test_incomplete_or_duplicate_rounds (test_benchmark_repeat.RepeatTests.test_incomplete_or_duplicate_rounds) ... ok
+test_reject_counter_and_graph_drift (test_benchmark_repeat.RepeatTests.test_reject_counter_and_graph_drift) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.007s
+
+OK (skipped=1)

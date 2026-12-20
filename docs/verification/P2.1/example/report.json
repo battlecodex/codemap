@@ -1,0 +1,511 @@
+{
+  "schema": 1,
+  "operation": "read",
+  "status": "ok",
+  "diagnostics": [],
+  "data": {
+    "run": {
+      "schema": 1,
+      "project": "P-e2fff99feca37728c6626b3e31956ff469e31e648234cbd19dd7be6a4979c515",
+      "lane": "local",
+      "run": "R-2e0927aa8903405db18cb1749c88ac79",
+      "utc": "2026-12-18T08:41:25.679637Z",
+      "tool": "read-codebase-p2.1",
+      "requested": "read",
+      "actual": "full",
+      "base": "S001",
+      "snapshot": "S002",
+      "active": "S002",
+      "reason": null,
+      "metrics": {
+        "ms": 265,
+        "parsed": 6
+      },
+      "status": "ok"
+    },
+    "manifest": {
+      "config_hash": "8430a0b2714b9d8c97d3686817fe3e44671ef2dd1ec37ece8aa50a2e1e29cb28",
+      "coverage": {
+        "eligible": 6,
+        "failed": 0,
+        "found": 9,
+        "parsed": 6,
+        "skipped": {
+          "ignore_config": 1,
+          "ignored": 1,
+          "private": 1
+        }
+      },
+      "git": null,
+      "graph_hash": "ebeeb200b44bc28d2b8a66b30003d06af5f26cc6086eb6a2a275a4507b6e23cc",
+      "lane": "local",
+      "manifest_hash": "60a4df45c9342e482984aa49e0f4067589f2d0caf690597373a0ccf250b207b7",
+      "parent": "S001",
+      "project": "P-e2fff99feca37728c6626b3e31956ff469e31e648234cbd19dd7be6a4979c515",
+      "run": "R-2e0927aa8903405db18cb1749c88ac79",
+      "schema": 1,
+      "snapshot": "S002",
+      "files": [
+        {
+          "hash": "e9df1a59cef99b80c1cfa2518e5e5ca7c6a5d9d8ca3188c03e9b8129aef8ec6c",
+          "language": "Python",
+          "path": "service/policy.py",
+          "reason": null,
+          "size": 31,
+          "state": "parsed"
+        },
+        {
+          "hash": "9b0cd42264f0762251b1325dde94838c6daa3d695c7b66374ae16f5e48e32213",
+          "language": "Text",
+          "path": "service/requirements.txt",
+          "reason": null,
+          "size": 19,
+          "state": "parsed"
+        },
+        {
+          "hash": "28d6bffba2fd02ce60c958f8f1099c00e846f70fe030b9cc1c28a0ab14aa9462",
+          "language": "Python",
+          "path": "service/routes.py",
+          "reason": null,
+          "size": 61,
+          "state": "parsed"
+        },
+        {
+          "hash": "33ea36c3bb36a63578d7a110336982e2ab2f36999ccc963014a53a1872ffb9e9",
+          "language": "TSX",
+          "path": "web/Board.tsx",
+          "reason": null,
+          "size": 87,
+          "state": "parsed"
+        },
+        {
+          "hash": "c0e08b1ee1bc6ea5544a2645411a8c5cd4ac9a09b25f143df7b0cdae03da280e",
+          "language": "TypeScript",
+          "path": "web/client.ts",
+          "reason": null,
+          "size": 43,
+          "state": "parsed"
+        },
+        {
+          "hash": "07776853f469132b512cd17abb1dfd196fd5fd5bdd81d60bb67a89963d8df87c",
+          "language": "JSON",
+          "path": "web/package.json",
+          "reason": null,
+          "size": 41,
+          "state": "parsed"
+        }
+      ],
+      "profile": {
+        "depth": "structural",
+        "parser": {
+          "evidence": "lines-1",
+          "extractor": "syntax-1",
+          "python": "ast",
+          "tree-sitter": "0.27.0",
+          "tree-sitter-typescript": "0.23.2"
+        },
+        "python": [
+          3,
+          12,
+          10
+        ],
+        "resolver": "none",
+        "scope": {
+          "ignore_case": true,
+          "max_bytes": 1048576,
+          "max_ignore_bytes": 65536,
+          "policy": "builtins-1",
+          "rules_hash": "7f71a8af6f4b0e05ed71df88991baed4915df5a8cc56f4d5acdbd3e3308b3ca5"
+        }
+      }
+    },
+    "coverage": {
+      "found": 9,
+      "eligible": 6,
+      "parsed": 6,
+      "failed": 0,
+      "skipped": {
+        "private": 1,
+        "ignore_config": 1,
+        "ignored": 1
+      }
+    },
+    "summary": "changed",
+    "changes": {
+      "added": 1,
+      "removed": 0,
+      "modified": 1
+    },
+    "languages": {
+      "Python": 2,
+      "Text": 1,
+      "TSX": 1,
+      "TypeScript": 1,
+      "JSON": 1
+    },
+    "stack": [
+      {
+        "name": "FastAPI",
+        "evidence": "service/requirements.txt"
+      },
+      {
+        "name": "Next.js",
+        "evidence": "web/package.json"
+      },
+      {
+        "name": "React",
+        "evidence": "web/package.json"
+      },
+      {
+        "name": "SQLAlchemy",
+        "evidence": "service/requirements.txt"
+      }
+    ],
+    "pruned": {
+      "generated": 1
+    },
+    "analysis": {
+      "parsed": 4,
+      "unsupported": {
+        "JSON": 1,
+        "Text": 1
+      },
+      "errors": []
+    },
+    "graph": {
+      "nodes": [
+        {
+          "id": "N-0d2d30e2d91f00c0bc082a527318227c0839903e20aa8e5403f3f282cf112cf9-1",
+          "kind": "function",
+          "name": "tickets",
+          "module": "service/routes.py",
+          "evidence": [
+            "E-fb84bd65aa14f650a67c5a5321db58c00211e2f522f0ab3939890e595e9b383b"
+          ]
+        },
+        {
+          "id": "N-1fd2511cf1b513e8a43d0bf02daf254007ffd9eee4c52d9274ba818902ffa8f9-1",
+          "kind": "function",
+          "name": "Board",
+          "module": "web/Board.tsx",
+          "evidence": [
+            "E-3a1b35e8d4dff1ace795c0e82ba9ef19f393e64d8719d59b35000e24adf898d9"
+          ]
+        },
+        {
+          "id": "N-5231c4833e78bfce8c3a78e67e0a8f661af26f4fffecd8c539a5d4cf09c0055d-1",
+          "kind": "function",
+          "name": "loadTickets",
+          "module": "web/client.ts",
+          "evidence": [
+            "E-9ff99ba22caa8657958857735a7449f976082cd81bd07d1c9e19d2b856fe3cd6"
+          ]
+        },
+        {
+          "id": "N-74249656dc4262f300c4a1fa60de8374a83b1c0e8433d68cd2915c286210a972-1",
+          "kind": "module",
+          "name": "service/routes.py",
+          "module": "service/routes.py",
+          "evidence": [
+            "E-be3d3e27b24b6a069e390f97d77c2717197db8481e49209ef40fef45694b9dbd"
+          ]
+        },
+        {
+          "id": "N-7fb0a7fc156a5767a09138e7a873622d8fc404d7ea2cd8f807e4e659c1413d87-1",
+          "kind": "function",
+          "name": "visible",
+          "module": "service/policy.py",
+          "evidence": [
+            "E-a69cebd494f3b1f8d0ae90ed3d2cd1add4c310c1e0e675496dd2451c7eed8564"
+          ]
+        },
+        {
+          "id": "N-b9c8d615b3ff1988f8a54160e4a01704802439cad30f453e49682a7baeec2346-1",
+          "kind": "module",
+          "name": "web/Board.tsx",
+          "module": "web/Board.tsx",
+          "evidence": [
+            "E-d5bcf5b5efb7d97878b095445a68f2f46b63dbd2348030a1159b7dc8c0d850c0"
+          ]
+        },
+        {
+          "id": "N-bb280b1d3cc3d073cef544cd9c73b4a580ef4af36fa29f72557f615bb64cc184-1",
+          "kind": "module",
+          "name": "service/policy.py",
+          "module": "service/policy.py",
+          "evidence": [
+            "E-89ee3df10c5f0de58ae7b1bfc70eca6e2a3a3d4d518ed01b5706b7a1937d4b5a"
+          ]
+        },
+        {
+          "id": "N-dcf3c2cc58452695e78e5ac6671b146966964ad93e040f76f4c519f724603761-1",
+          "kind": "module",
+          "name": "web/client.ts",
+          "module": "web/client.ts",
+          "evidence": [
+            "E-c6f75b8f8025f3dc7bba052058510d8300cabf3f9a50328489c813f6e3ed0097"
+          ]
+        }
+      ],
+      "edges": [
+        {
+          "source": "N-74249656dc4262f300c4a1fa60de8374a83b1c0e8433d68cd2915c286210a972-1",
+          "target": "N-0d2d30e2d91f00c0bc082a527318227c0839903e20aa8e5403f3f282cf112cf9-1",
+          "kind": "declares",
+          "status": "EXTRACTED",
+          "method": "syntax",
+          "evidence": [
+            "E-fb84bd65aa14f650a67c5a5321db58c00211e2f522f0ab3939890e595e9b383b"
+          ]
+        },
+        {
+          "source": "N-b9c8d615b3ff1988f8a54160e4a01704802439cad30f453e49682a7baeec2346-1",
+          "target": "N-1fd2511cf1b513e8a43d0bf02daf254007ffd9eee4c52d9274ba818902ffa8f9-1",
+          "kind": "declares",
+          "status": "EXTRACTED",
+          "method": "syntax",
+          "evidence": [
+            "E-3a1b35e8d4dff1ace795c0e82ba9ef19f393e64d8719d59b35000e24adf898d9"
+          ]
+        },
+        {
+          "source": "N-bb280b1d3cc3d073cef544cd9c73b4a580ef4af36fa29f72557f615bb64cc184-1",
+          "target": "N-7fb0a7fc156a5767a09138e7a873622d8fc404d7ea2cd8f807e4e659c1413d87-1",
+          "kind": "declares",
+          "status": "EXTRACTED",
+          "method": "syntax",
+          "evidence": [
+            "E-a69cebd494f3b1f8d0ae90ed3d2cd1add4c310c1e0e675496dd2451c7eed8564"
+          ]
+        },
+        {
+          "source": "N-dcf3c2cc58452695e78e5ac6671b146966964ad93e040f76f4c519f724603761-1",
+          "target": "N-5231c4833e78bfce8c3a78e67e0a8f661af26f4fffecd8c539a5d4cf09c0055d-1",
+          "kind": "declares",
+          "status": "EXTRACTED",
+          "method": "syntax",
+          "evidence": [
+            "E-9ff99ba22caa8657958857735a7449f976082cd81bd07d1c9e19d2b856fe3cd6"
+          ]
+        }
+      ],
+      "evidence": [
+        {
+          "id": "E-03c109c37626a5fe44f98fc0460d5b7396b971eeb80b630a2f8b4453f41b0c5d",
+          "path": "web/Board.tsx",
+          "hash": "33ea36c3bb36a63578d7a110336982e2ab2f36999ccc963014a53a1872ffb9e9",
+          "symbol": "load",
+          "lines": [
+            1,
+            1
+          ]
+        },
+        {
+          "id": "E-3a1b35e8d4dff1ace795c0e82ba9ef19f393e64d8719d59b35000e24adf898d9",
+          "path": "web/Board.tsx",
+          "hash": "33ea36c3bb36a63578d7a110336982e2ab2f36999ccc963014a53a1872ffb9e9",
+          "symbol": "Board",
+          "lines": [
+            2,
+            2
+          ]
+        },
+        {
+          "id": "E-6b013bee7476e96aec6bb64893bdb005a05b62d52fc7aa9dffb7c95f1e1e51c5",
+          "path": "service/routes.py",
+          "hash": "28d6bffba2fd02ce60c958f8f1099c00e846f70fe030b9cc1c28a0ab14aa9462",
+          "symbol": "visible",
+          "lines": [
+            1,
+            1
+          ]
+        },
+        {
+          "id": "E-89ee3df10c5f0de58ae7b1bfc70eca6e2a3a3d4d518ed01b5706b7a1937d4b5a",
+          "path": "service/policy.py",
+          "hash": "e9df1a59cef99b80c1cfa2518e5e5ca7c6a5d9d8ca3188c03e9b8129aef8ec6c",
+          "symbol": "service/policy.py",
+          "lines": [
+            1,
+            1
+          ]
+        },
+        {
+          "id": "E-9ff99ba22caa8657958857735a7449f976082cd81bd07d1c9e19d2b856fe3cd6",
+          "path": "web/client.ts",
+          "hash": "c0e08b1ee1bc6ea5544a2645411a8c5cd4ac9a09b25f143df7b0cdae03da280e",
+          "symbol": "loadTickets",
+          "lines": [
+            1,
+            1
+          ]
+        },
+        {
+          "id": "E-a69cebd494f3b1f8d0ae90ed3d2cd1add4c310c1e0e675496dd2451c7eed8564",
+          "path": "service/policy.py",
+          "hash": "e9df1a59cef99b80c1cfa2518e5e5ca7c6a5d9d8ca3188c03e9b8129aef8ec6c",
+          "symbol": "visible",
+          "lines": [
+            1,
+            1
+          ]
+        },
+        {
+          "id": "E-be3d3e27b24b6a069e390f97d77c2717197db8481e49209ef40fef45694b9dbd",
+          "path": "service/routes.py",
+          "hash": "28d6bffba2fd02ce60c958f8f1099c00e846f70fe030b9cc1c28a0ab14aa9462",
+          "symbol": "service/routes.py",
+          "lines": [
+            1,
+            2
+          ]
+        },
+        {
+          "id": "E-c6f75b8f8025f3dc7bba052058510d8300cabf3f9a50328489c813f6e3ed0097",
+          "path": "web/client.ts",
+          "hash": "c0e08b1ee1bc6ea5544a2645411a8c5cd4ac9a09b25f143df7b0cdae03da280e",
+          "symbol": "web/client.ts",
+          "lines": [
+            1,
+            1
+          ]
+        },
+        {
+          "id": "E-d5bcf5b5efb7d97878b095445a68f2f46b63dbd2348030a1159b7dc8c0d850c0",
+          "path": "web/Board.tsx",
+          "hash": "33ea36c3bb36a63578d7a110336982e2ab2f36999ccc963014a53a1872ffb9e9",
+          "symbol": "web/Board.tsx",
+          "lines": [
+            1,
+            2
+          ]
+        },
+        {
+          "id": "E-fb84bd65aa14f650a67c5a5321db58c00211e2f522f0ab3939890e595e9b383b",
+          "path": "service/routes.py",
+          "hash": "28d6bffba2fd02ce60c958f8f1099c00e846f70fe030b9cc1c28a0ab14aa9462",
+          "symbol": "tickets",
+          "lines": [
+            2,
+            2
+          ]
+        }
+      ],
+      "imports": [
+        {
+          "source": "N-b9c8d615b3ff1988f8a54160e4a01704802439cad30f453e49682a7baeec2346-1",
+          "module": "./client",
+          "name": "loadTickets",
+          "alias": "load",
+          "type_only": false,
+          "evidence": [
+            "E-03c109c37626a5fe44f98fc0460d5b7396b971eeb80b630a2f8b4453f41b0c5d"
+          ],
+          "status": "EXTRACTED"
+        },
+        {
+          "source": "N-74249656dc4262f300c4a1fa60de8374a83b1c0e8433d68cd2915c286210a972-1",
+          "module": "policy",
+          "name": "visible",
+          "alias": "visible",
+          "type_only": false,
+          "evidence": [
+            "E-6b013bee7476e96aec6bb64893bdb005a05b62d52fc7aa9dffb7c95f1e1e51c5"
+          ],
+          "status": "EXTRACTED"
+        }
+      ],
+      "exports": [
+        {
+          "source": "N-b9c8d615b3ff1988f8a54160e4a01704802439cad30f453e49682a7baeec2346-1",
+          "module": null,
+          "name": "Board",
+          "alias": "Board",
+          "type_only": false,
+          "evidence": [
+            "E-3a1b35e8d4dff1ace795c0e82ba9ef19f393e64d8719d59b35000e24adf898d9"
+          ],
+          "status": "EXTRACTED"
+        },
+        {
+          "source": "N-dcf3c2cc58452695e78e5ac6671b146966964ad93e040f76f4c519f724603761-1",
+          "module": null,
+          "name": "loadTickets",
+          "alias": "loadTickets",
+          "type_only": false,
+          "evidence": [
+            "E-9ff99ba22caa8657958857735a7449f976082cd81bd07d1c9e19d2b856fe3cd6"
+          ],
+          "status": "EXTRACTED"
+        },
+        {
+          "source": "N-74249656dc4262f300c4a1fa60de8374a83b1c0e8433d68cd2915c286210a972-1",
+          "module": null,
+          "name": "tickets",
+          "alias": "tickets",
+          "type_only": false,
+          "evidence": [
+            "E-fb84bd65aa14f650a67c5a5321db58c00211e2f522f0ab3939890e595e9b383b"
+          ],
+          "status": "INFERRED",
+          "reason": "public_namespace_candidate"
+        },
+        {
+          "source": "N-74249656dc4262f300c4a1fa60de8374a83b1c0e8433d68cd2915c286210a972-1",
+          "module": null,
+          "name": "visible",
+          "alias": "visible",
+          "type_only": false,
+          "evidence": [
+            "E-6b013bee7476e96aec6bb64893bdb005a05b62d52fc7aa9dffb7c95f1e1e51c5"
+          ],
+          "status": "INFERRED",
+          "reason": "public_namespace_candidate"
+        },
+        {
+          "source": "N-bb280b1d3cc3d073cef544cd9c73b4a580ef4af36fa29f72557f615bb64cc184-1",
+          "module": null,
+          "name": "visible",
+          "alias": "visible",
+          "type_only": false,
+          "evidence": [
+            "E-a69cebd494f3b1f8d0ae90ed3d2cd1add4c310c1e0e675496dd2451c7eed8564"
+          ],
+          "status": "INFERRED",
+          "reason": "public_namespace_candidate"
+        }
+      ],
+      "unresolved": [
+        {
+          "source": "N-b9c8d615b3ff1988f8a54160e4a01704802439cad30f453e49682a7baeec2346-1",
+          "kind": "imports",
+          "status": "UNKNOWN",
+          "reason": "resolution_pending",
+          "evidence": [
+            "E-03c109c37626a5fe44f98fc0460d5b7396b971eeb80b630a2f8b4453f41b0c5d"
+          ]
+        },
+        {
+          "source": "N-74249656dc4262f300c4a1fa60de8374a83b1c0e8433d68cd2915c286210a972-1",
+          "kind": "imports",
+          "status": "UNKNOWN",
+          "reason": "resolution_pending",
+          "evidence": [
+            "E-6b013bee7476e96aec6bb64893bdb005a05b62d52fc7aa9dffb7c95f1e1e51c5"
+          ]
+        }
+      ]
+    },
+    "limitations": [
+      "Static syntax only. Import targets and runtime behavior remain unverified.",
+      "Supported UTF-8 text up to the per-file limit. Ignore rules and safety exclusions apply.",
+      "Frameworks are inferred from supported manifests, not runtime evidence.",
+      "A snapshot cannot restore source text."
+    ],
+    "max_bytes": 1048576,
+    "reports": {
+      "markdown": "INDEX.md",
+      "json": "report.json"
+    }
+  }
+}

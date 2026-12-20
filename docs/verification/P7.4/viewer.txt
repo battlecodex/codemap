@@ -1,0 +1,15 @@
+playwright-core 1.62.1
+empty OK 0 -> 0 modules, 43089 44042 bytes
+history OK 3 -> 3 modules, 49281 57361 bytes
+dense OK 96 -> 97 modules, 1696013 3371374 bytes
+labels OK 1 -> 1 modules, 45760 49023 bytes
+Chrome 159.0.8154.108
+PASS empty single
+PASS historical lines, moved and deleted files single
+PASS inert labels, desktop and mobile single
+PASS dense single 96 modules, 24 distinct neighbors of m00.py
+PASS empty pair
+PASS historical lines, moved and deleted files pair
+PASS inert labels, desktop and mobile pair
+PASS dense pair 97 modules, 25 distinct neighbors of m00.py
+PASS eight offline reports and S001 → S003, zero external requests, zero page errors

@@ -1,0 +1,11 @@
+Built 6 packages and manifest.json
+PASS tree-sitter 0.27.0 license SHA-256 (LF) 1af0790543fffac99dd3bd290bf83ca963f4f8029065eb6f35638f4df863ae8e
+PASS tree-sitter-typescript 0.23.2 license SHA-256 (LF) 49bf33cf78ef5897e4e161ce1517df7de1ae5042a65b6bcfd44401e0fc606559
+PASS claude-code 52 members, MIT license, notices, manifest and trusted rebuild
+PASS codex 53 members, MIT license, notices, manifest and trusted rebuild
+PASS antigravity 52 members, MIT license, notices, manifest and trusted rebuild
+PASS kiro 52 members, MIT license, notices, manifest and trusted rebuild
+PASS opencode 53 members, MIT license, notices, manifest and trusted rebuild
+PASS hermes 52 members, MIT license, notices, manifest and trusted rebuild
+PASS v1 copy, trial S003, restore S001/S002, reports, exports and independent source
+PASS unsupported identity rejected, original and backup unchanged

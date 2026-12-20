@@ -1,0 +1,34 @@
+{"fingerprint": "1e6152a3a8dc086f8f13cd1e6ab1c6ccf1037e093eeab944a9bbde1ef4eee891", "machine": "x86_64", "python": "3.12.15", "release": "6.18.58.1-microsoft-standard-WSL2", "sqlite": "3.46.1", "status": "PASS", "system": "Linux"}
+Linux x86_64 3.12.15 jobs 3
+test_architecture.py 9 56.527s skipped 0
+test_backend.py 10 70.559s skipped 0
+test_baseline.py 14 6.227s skipped 1 test_real_git_fixture_remains_unchanged
+test_benchmark_fixture.py 8 55.861s skipped 0
+test_benchmark_repeat.py 4 0.019s skipped 1 test_history_growth
+test_benchmark_runner.py 3 47.670s skipped 0
+test_changes.py 12 2.384s skipped 0
+test_cli.py 11 104.280s skipped 0
+test_database.py 10 64.974s skipped 0
+test_equivalence.py 9 214.040s skipped 0
+test_events.py 10 83.752s skipped 0
+test_evidence.py 13 133.705s skipped 0
+test_flow.py 9 101.149s skipped 0
+test_frontend.py 9 91.540s skipped 0
+test_graph.py 13 82.303s skipped 0
+test_history.py 9 75.878s skipped 0
+test_impact.py 11 63.306s skipped 0
+test_install.py 8 127.260s skipped 0
+test_inventory.py 16 3.647s skipped 0
+test_layers.py 9 48.432s skipped 0
+test_onboarding.py 11 42.880s skipped 0
+test_operations.py 13 27.709s skipped 0
+test_packages.py 5 23.031s skipped 0
+test_pilot.py 4 5.923s skipped 0
+test_privacy.py 6 24.354s skipped 0
+test_recovery.py 16 24.995s skipped 0
+test_resilience.py 12 3.671s skipped 1 test_h09_real_git_uncommitted_untracked_and_branch_roundtrip
+test_resolution.py 11 25.411s skipped 0
+test_structural.py 12 25.776s skipped 0
+test_timeline_viewer.py 5 21.159s skipped 0
+test_viewer.py 5 10.067s skipped 0
+modules 31 failed modules 0 passed 294 skipped 3 seconds 579.08

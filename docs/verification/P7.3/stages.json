@@ -1,0 +1,114 @@
+{
+  "fixture": {
+    "bytes": 1246890,
+    "depth": 4,
+    "files_sha256": "cb61980082f1c835ed43acb8162702dc104bad9b60be110260e5fe88378fe7cc",
+    "graph_sha256": "1b31ae7c5e25383e044fe248917077c97694983414f6f2ffa0400e6c6b9948c0",
+    "hub": "m00000.ts",
+    "imports": 18000,
+    "language": "typescript",
+    "leaf": "m09999.ts",
+    "max_users": 7200,
+    "schema": 1,
+    "seed": 71,
+    "shape": "shared",
+    "shared_users": 7200,
+    "size": 10000
+  },
+  "results": [
+    {
+      "calls": {
+        "compare": 1,
+        "file_read": 20000,
+        "inventory": 2,
+        "load_version": 1,
+        "path_check": 20002,
+        "publish": 1,
+        "resolve": 1,
+        "stage_cache": 1,
+        "syntax": 10000,
+        "validate": 1
+      },
+      "case": "cold",
+      "exclusive_ms": {
+        "compare": 0.002,
+        "file_read": 12566.736,
+        "inventory": 5616.476,
+        "load_version": 233.446,
+        "other": 1175.311,
+        "path_check": 7264.448,
+        "publish": 1515.215,
+        "resolve": 1471.169,
+        "stage_cache": 200.201,
+        "syntax": 5963.676,
+        "validate": 525.249
+      },
+      "main_ms": 36531.928,
+      "parsed": 10000
+    },
+    {
+      "calls": {
+        "compare": 2,
+        "file_read": 20000,
+        "inventory": 2,
+        "load_version": 3,
+        "path_check": 20002,
+        "prepare_cache": 1,
+        "publish": 1,
+        "resolve": 1,
+        "stage_cache": 1,
+        "syntax": 10000,
+        "validate": 2
+      },
+      "case": "noop",
+      "exclusive_ms": {
+        "compare": 346.872,
+        "file_read": 12264.487,
+        "inventory": 5394.16,
+        "load_version": 1134.977,
+        "other": 1364.247,
+        "path_check": 7031.231,
+        "prepare_cache": 557.974,
+        "publish": 1263.865,
+        "resolve": 1415.514,
+        "stage_cache": 236.042,
+        "syntax": 1341.022,
+        "validate": 1166.038
+      },
+      "main_ms": 33516.428,
+      "parsed": 0
+    },
+    {
+      "calls": {
+        "compare": 2,
+        "file_read": 20000,
+        "inventory": 2,
+        "load_version": 3,
+        "path_check": 20002,
+        "prepare_cache": 1,
+        "publish": 1,
+        "resolve": 1,
+        "stage_cache": 1,
+        "syntax": 10000,
+        "validate": 2
+      },
+      "case": "leaf",
+      "exclusive_ms": {
+        "compare": 920.711,
+        "file_read": 12419.19,
+        "inventory": 5556.873,
+        "load_version": 1255.055,
+        "other": 1543.35,
+        "path_check": 7217.605,
+        "prepare_cache": 465.12,
+        "publish": 1103.834,
+        "resolve": 1651.983,
+        "stage_cache": 320.19,
+        "syntax": 1490.073,
+        "validate": 1066.373
+      },
+      "main_ms": 35010.358,
+      "parsed": 1
+    }
+  ]
+}

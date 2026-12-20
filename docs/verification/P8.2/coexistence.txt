@@ -1,0 +1,8 @@
+PASS six local dist packages installed in one synthetic home
+PASS removed antigravity remaining skills 5
+PASS removed claude-code remaining skills 4
+PASS removed codex remaining skills 3
+PASS removed hermes remaining skills 2
+PASS removed kiro remaining skills 1
+PASS removed opencode remaining skills 0
+PASS no files left in synthetic home

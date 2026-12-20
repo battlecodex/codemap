@@ -1,0 +1,34 @@
+{"fingerprint": "1e6152a3a8dc086f8f13cd1e6ab1c6ccf1037e093eeab944a9bbde1ef4eee891", "machine": "AMD64", "python": "3.12.10", "release": "11", "sqlite": "3.49.1", "status": "PASS", "system": "Windows"}
+Windows AMD64 3.12.10 jobs 3
+test_architecture.py 9 19.051s skipped 0
+test_backend.py 10 22.331s skipped 0
+test_baseline.py 14 4.616s skipped 0
+test_benchmark_fixture.py 8 28.121s skipped 0
+test_benchmark_repeat.py 4 6.069s skipped 0
+test_benchmark_runner.py 3 24.989s skipped 0
+test_changes.py 12 3.163s skipped 0
+test_cli.py 11 44.667s skipped 0
+test_database.py 10 32.565s skipped 0
+test_equivalence.py 9 99.634s skipped 0
+test_events.py 10 37.929s skipped 0
+test_evidence.py 13 58.197s skipped 0
+test_flow.py 9 66.044s skipped 0
+test_frontend.py 9 63.415s skipped 0
+test_graph.py 13 72.032s skipped 0
+test_history.py 9 67.605s skipped 0
+test_impact.py 11 77.130s skipped 0
+test_install.py 8 165.848s skipped 0
+test_inventory.py 16 12.612s skipped 1 test_file_symlink
+test_layers.py 9 40.632s skipped 0
+test_onboarding.py 11 54.329s skipped 0
+test_operations.py 13 38.403s skipped 0
+test_packages.py 5 27.171s skipped 0
+test_pilot.py 4 5.083s skipped 0
+test_privacy.py 6 27.187s skipped 0
+test_recovery.py 16 21.434s skipped 0
+test_resilience.py 12 9.543s skipped 0
+test_resolution.py 11 31.822s skipped 0
+test_structural.py 12 30.339s skipped 0
+test_timeline_viewer.py 5 24.673s skipped 0
+test_viewer.py 5 10.669s skipped 0
+modules 31 failed modules 0 passed 296 skipped 1 seconds 424.28

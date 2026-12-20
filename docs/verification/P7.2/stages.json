@@ -1,0 +1,102 @@
+{
+  "fixture": {
+    "bytes": 123690,
+    "depth": 4,
+    "files_sha256": "ba12f1218c92049455dc5326393abc49515cd7656aa2e150999b0106f50517fa",
+    "graph_sha256": "632eebc691d9490950b503e0abf0b850e59406bb19169a74f894b9b1317e522f",
+    "hub": "m00000.ts",
+    "imports": 1800,
+    "language": "typescript",
+    "leaf": "m00999.ts",
+    "max_users": 720,
+    "schema": 1,
+    "seed": 71,
+    "shape": "shared",
+    "shared_users": 720,
+    "size": 1000
+  },
+  "results": [
+    {
+      "calls": {
+        "compare": 1,
+        "inventory": 2,
+        "load_version": 1,
+        "publish": 1,
+        "resolve": 1,
+        "stage_cache": 1,
+        "syntax": 1000,
+        "validate": 1
+      },
+      "case": "cold",
+      "exclusive_ms": {
+        "compare": 0.003,
+        "inventory": 2590.782,
+        "load_version": 23.491,
+        "other": 154.143,
+        "publish": 156.027,
+        "resolve": 114.587,
+        "stage_cache": 30.485,
+        "syntax": 641.374,
+        "validate": 38.23
+      },
+      "main_ms": 3749.122,
+      "parsed": 1000
+    },
+    {
+      "calls": {
+        "compare": 2,
+        "inventory": 2,
+        "load_version": 3,
+        "prepare_cache": 1,
+        "publish": 1,
+        "resolve": 1,
+        "stage_cache": 1,
+        "syntax": 1000,
+        "validate": 2
+      },
+      "case": "noop",
+      "exclusive_ms": {
+        "compare": 50.396,
+        "inventory": 2519.653,
+        "load_version": 113.553,
+        "other": 179.829,
+        "prepare_cache": 56.15,
+        "publish": 105.934,
+        "resolve": 184.393,
+        "stage_cache": 36.17,
+        "syntax": 112.336,
+        "validate": 104.959
+      },
+      "main_ms": 3463.374,
+      "parsed": 0
+    },
+    {
+      "calls": {
+        "compare": 2,
+        "inventory": 2,
+        "load_version": 3,
+        "prepare_cache": 1,
+        "publish": 1,
+        "resolve": 1,
+        "stage_cache": 1,
+        "syntax": 1000,
+        "validate": 2
+      },
+      "case": "leaf",
+      "exclusive_ms": {
+        "compare": 72.714,
+        "inventory": 2766.895,
+        "load_version": 115.35,
+        "other": 156.086,
+        "prepare_cache": 58.75,
+        "publish": 120.184,
+        "resolve": 157.415,
+        "stage_cache": 42.39,
+        "syntax": 131.696,
+        "validate": 77.407
+      },
+      "main_ms": 3698.888,
+      "parsed": 1
+    }
+  ]
+}

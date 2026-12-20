@@ -1,0 +1,31 @@
+{
+  "summary": "changed",
+  "changes": {
+    "added": 2,
+    "removed": 2,
+    "modified": 1
+  },
+  "comparison_reason": null,
+  "delta": {
+    "added": [
+      "worker.py"
+    ],
+    "removed": [
+      "gone.py"
+    ],
+    "modified": [
+      "rules.py"
+    ],
+    "renamed": [
+      {
+        "before": "old.py",
+        "after": "new.py"
+      }
+    ],
+    "ambiguous": [],
+    "affected": [
+      "app.py",
+      "service.py"
+    ]
+  }
+}

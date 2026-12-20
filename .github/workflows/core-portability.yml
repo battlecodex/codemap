@@ -1,0 +1,37 @@
+name: Core portability
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  core:
+    name: Python 3.12 on ${{ matrix.os }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-2025, ubuntu-24.04, macos-15]
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+      - name: Check publication list and tracked files
+        run: python -I -B docs/verification/P9.4/check_source.py --tracked
+      - name: Exercise publication checks
+        run: python -I -B docs/verification/P9.4/test_source.py -v
+      - name: Install pinned parsers
+        run: >-
+          python -I -B -m pip install --only-binary=:all: -r skills/read-codebase/scripts/requirements-structural.txt
+      - name: Compare graph, history and flow against the reviewed reference
+        run: python -I -B docs/verification/P8.4/check_core.py
+      - name: Run synthetic regression suite
+        run: python -I -B docs/verification/P9.4/regression.py
+      - name: Build and test six adapters in a clean directory
+        run: python -I -B docs/verification/P9.4/check_clean.py

@@ -1,0 +1,42 @@
+PASS adapter claude-code read
+PASS adapter claude-code update
+PASS adapter claude-code history
+PASS adapter claude-code diff S001 S002
+PASS adapter claude-code flow "Board" --at S002
+PASS adapter claude-code architecture --at S002
+PASS adapter codex read
+PASS adapter codex update
+PASS adapter codex history
+PASS adapter codex diff S001 S002
+PASS adapter codex flow "Board" --at S002
+PASS adapter codex architecture --at S002
+PASS adapter antigravity read
+PASS adapter antigravity update
+PASS adapter antigravity history
+PASS adapter antigravity diff S001 S002
+PASS adapter antigravity flow "Board" --at S002
+PASS adapter antigravity architecture --at S002
+PASS adapter kiro read
+PASS adapter kiro update
+PASS adapter kiro history
+PASS adapter kiro diff S001 S002
+PASS adapter kiro flow "Board" --at S002
+PASS adapter kiro architecture --at S002
+PASS adapter opencode read
+PASS adapter opencode update
+PASS adapter opencode history
+PASS adapter opencode diff S001 S002
+PASS adapter opencode flow "Board" --at S002
+PASS adapter opencode architecture --at S002
+PASS adapter hermes read
+PASS adapter hermes update
+PASS adapter hermes history
+PASS adapter hermes diff S001 S002
+PASS adapter hermes flow "Board" --at S002
+PASS adapter hermes architecture --at S002
+PASS adapter claude-code read
+PASS adapter codex update
+PASS adapter antigravity history
+PASS adapter kiro diff S001 S002
+PASS adapter opencode flow "Board" --at S002
+PASS adapter hermes architecture --at S002

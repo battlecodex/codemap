@@ -1,0 +1,6 @@
+PASS native-tool codex read
+PASS native-tool codex update
+PASS native-tool codex history
+PASS native-tool codex diff S001 S002
+PASS native-tool codex flow "Board" --at S002
+PASS native-tool codex architecture --at S002

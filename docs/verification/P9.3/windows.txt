@@ -1,0 +1,89 @@
+test_allowlist_and_missing_references (test_packages.PackageTests.test_allowlist_and_missing_references) ... ok
+test_license_required_before_writing_packages (test_packages.PackageTests.test_license_required_before_writing_packages) ... ok
+test_missing_asset_rejected (test_packages.PackageTests.test_missing_asset_rejected) ... ok
+test_six_archives_reproducible (test_packages.PackageTests.test_six_archives_reproducible) ... ok
+test_staged_invocations (test_packages.PackageTests.test_staged_invocations) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 17.427s
+
+OK
+test_clean_reinstall_uninstall (test_install.InstallationTests.test_clean_reinstall_uninstall) ... ok
+test_damaged_package_and_linked_files (test_install.InstallationTests.test_damaged_package_and_linked_files) ... ok
+test_failed_second_publish_restores_skill_and_command (test_install.InstallationTests.test_failed_second_publish_restores_skill_and_command) ... ok
+test_ignore_unowned_contents_and_missing_files (test_install.InstallationTests.test_ignore_unowned_contents_and_missing_files) ... ok
+test_interrupted_transaction_and_redirected_parent (test_install.InstallationTests.test_interrupted_transaction_and_redirected_parent) ... ok
+test_opencode_command_and_additions (test_install.InstallationTests.test_opencode_command_and_additions) ... ok
+test_unmanaged_names_and_local_edits (test_install.InstallationTests.test_unmanaged_names_and_local_edits) ... ok
+test_upgrade_with_aliases_and_saved_history (test_install.InstallationTests.test_upgrade_with_aliases_and_saved_history) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 69.381s
+
+OK
+test_corrupt_success_run_does_not_become_new_parent (test_recovery.RecoveryTests.test_corrupt_success_run_does_not_become_new_parent) ... ok
+test_crash_before_commit_and_retry_preserves_content (test_recovery.RecoveryTests.test_crash_before_commit_and_retry_preserves_content) ... ok
+test_crash_during_first_publication (test_recovery.RecoveryTests.test_crash_during_first_publication) ... ok
+test_dangling_staged_edge_rejected_even_with_matching_hash (test_recovery.RecoveryTests.test_dangling_staged_edge_rejected_even_with_matching_hash) ... ok
+test_exit_after_commit_before_reply_keeps_version (test_recovery.RecoveryTests.test_exit_after_commit_before_reply_keeps_version) ... ok
+test_future_header_rejected_before_interpreting_payload (test_recovery.RecoveryTests.test_future_header_rejected_before_interpreting_payload) ... ok
+test_hot_journal_explicit_recovery_without_source_scan (test_recovery.RecoveryTests.test_hot_journal_explicit_recovery_without_source_scan) ... ok
+test_legacy_header_without_run_checksum_remains_readable (test_recovery.RecoveryTests.test_legacy_header_without_run_checksum_remains_readable) ... ok
+test_missing_pointer_is_corruption_not_fresh_lane (test_recovery.RecoveryTests.test_missing_pointer_is_corruption_not_fresh_lane) ... ok
+test_next_writer_recovers_hot_journal_automatically (test_recovery.RecoveryTests.test_next_writer_recovers_hot_journal_automatically) ... ok
+test_reader_blocking_commit_keeps_previous_snapshot (test_recovery.RecoveryTests.test_reader_blocking_commit_keeps_previous_snapshot) ... ok
+test_reader_sees_last_commit_during_staging (test_recovery.RecoveryTests.test_reader_sees_last_commit_during_staging) ... ok
+test_recover_never_initializes_or_bypasses_lock (test_recovery.RecoveryTests.test_recover_never_initializes_or_bypasses_lock) ... ok
+test_recover_refuses_linked_journal (test_recovery.RecoveryTests.test_recover_refuses_linked_journal) ... ok
+test_run_checksum_rejects_changed_metrics (test_recovery.RecoveryTests.test_run_checksum_rejects_changed_metrics) ... ok
+test_writer_reserved_before_capture_project_scoped (test_recovery.RecoveryTests.test_writer_reserved_before_capture_project_scoped) ... ok
+
+----------------------------------------------------------------------
+Ran 16 tests in 11.477s
+
+OK
+Windows 3.12.10
+PASS quickstart without site packages, S001 and S002 reports and offline viewer
+PASS quick, structural read, update, history, diff, status, recovery and output isolation
+PASS package build, Codex preview, staged install, adapter history and uninstall
+PASS v1 copy, trial S003, restore S001/S002, reports, exports and independent source
+PASS unsupported identity rejected, original and backup unchanged
+
+Built 6 packages and manifest.json
+PASS tree-sitter 0.27.0 license SHA-256 (LF) 1af0790543fffac99dd3bd290bf83ca963f4f8029065eb6f35638f4df863ae8e
+PASS tree-sitter-typescript 0.23.2 license SHA-256 (LF) 49bf33cf78ef5897e4e161ce1517df7de1ae5042a65b6bcfd44401e0fc606559
+PASS claude-code 52 members, MIT license, notices, manifest and trusted rebuild
+PASS codex 53 members, MIT license, notices, manifest and trusted rebuild
+PASS antigravity 52 members, MIT license, notices, manifest and trusted rebuild
+PASS kiro 52 members, MIT license, notices, manifest and trusted rebuild
+PASS opencode 53 members, MIT license, notices, manifest and trusted rebuild
+PASS hermes 52 members, MIT license, notices, manifest and trusted rebuild
+PASS canonical skill
+PASS claude-code metadata, layout, quick, deep, update, index, verify, diff, viewer and export
+PASS codex metadata, layout, quick, deep, update, index, verify, diff, viewer and export
+PASS antigravity metadata, layout, quick, deep, update, index, verify, diff, viewer and export
+PASS kiro metadata, layout, quick, deep, update, index, verify, diff, viewer and export
+PASS opencode metadata, layout, quick, deep, update, index, verify, diff, viewer and export
+PASS hermes metadata, layout, quick, deep, update, index, verify, diff, viewer and export
+PASS six matching graph digests, unchanged synthetic input
+
+License sha256 93beb6fd42c535814abd5e7cde4ddfa5b9a889e7a62f0609c9ea57a84ad0eb80
+PASS antigravity only LICENSE added, all 51 existing members unchanged
+PASS claude-code only LICENSE added, all 51 existing members unchanged
+PASS codex only LICENSE added, all 52 existing members unchanged
+PASS hermes only LICENSE added, all 51 existing members unchanged
+PASS kiro only LICENSE added, all 51 existing members unchanged
+PASS opencode only LICENSE added, all 52 existing members unchanged
+
+PASS six local dist packages installed in one synthetic home
+PASS removed antigravity remaining skills 5
+PASS removed claude-code remaining skills 4
+PASS removed codex remaining skills 3
+PASS removed hermes remaining skills 2
+PASS removed kiro remaining skills 1
+PASS removed opencode remaining skills 0
+PASS no files left in synthetic home
+
+PASS rejected unexpected distribution files
+PASS rejected manifest mismatch for kiro
+PASS rejected rebuild mismatch for kiro

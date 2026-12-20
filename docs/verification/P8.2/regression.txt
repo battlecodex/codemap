@@ -1,0 +1,32 @@
+test_baseline.py Ran 14 tests in 3.088s  OK
+test_architecture.py Ran 9 tests in 19.158s  OK
+test_backend.py Ran 10 tests in 21.375s  OK
+test_benchmark_repeat.py Ran 4 tests in 4.715s  OK
+test_changes.py Ran 12 tests in 2.219s  OK
+test_benchmark_fixture.py Ran 8 tests in 25.977s  OK
+test_benchmark_runner.py Ran 3 tests in 16.854s  OK
+test_database.py Ran 10 tests in 18.478s  OK
+test_cli.py Ran 11 tests in 24.823s  OK
+test_events.py Ran 10 tests in 18.518s  OK
+test_evidence.py Ran 13 tests in 26.530s  OK
+test_equivalence.py Ran 9 tests in 44.080s  OK
+test_flow.py Ran 9 tests in 23.136s  OK
+test_frontend.py Ran 9 tests in 22.372s  OK
+test_graph.py Ran 13 tests in 25.727s  OK
+test_history.py Ran 9 tests in 22.662s  OK
+test_inventory.py Ran 16 tests in 3.754s  OK (skipped=1)
+test_impact.py Ran 11 tests in 26.985s  OK
+test_layers.py Ran 9 tests in 18.991s  OK
+test_onboarding.py Ran 11 tests in 23.006s  OK
+test_operations.py Ran 13 tests in 15.890s  OK
+test_pilot.py Ran 4 tests in 2.487s  OK
+test_install.py Ran 8 tests in 55.883s  OK
+test_packages.py Ran 4 tests in 12.942s  OK
+test_resilience.py Ran 12 tests in 5.314s  OK
+test_privacy.py Ran 6 tests in 14.733s  OK
+test_recovery.py Ran 16 tests in 11.899s  OK
+test_structural.py Ran 12 tests in 13.576s  OK
+test_resolution.py Ran 11 tests in 14.074s  OK
+test_timeline_viewer.py Ran 5 tests in 11.077s  OK
+test_viewer.py Ran 5 tests in 5.951s  OK
+Elapsed 192.25

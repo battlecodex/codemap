@@ -1,0 +1,7 @@
+Collecting tree-sitter==0.27.0 (from -r skills/read-codebase/scripts/requirements-structural.txt (line 1))
+  Downloading tree_sitter-0.27.0-cp312-cp312-macosx_11_0_arm64.whl.metadata (9.9 kB)
+Collecting tree-sitter-typescript==0.23.2 (from -r skills/read-codebase/scripts/requirements-structural.txt (line 2))
+  Downloading tree_sitter_typescript-0.23.2-cp39-abi3-macosx_11_0_arm64.whl.metadata (2.3 kB)
+Downloading tree_sitter-0.27.0-cp312-cp312-macosx_11_0_arm64.whl (147 kB)
+Downloading tree_sitter_typescript-0.23.2-cp39-abi3-macosx_11_0_arm64.whl (302 kB)
+Would install tree-sitter-0.27.0 tree-sitter-typescript-0.23.2

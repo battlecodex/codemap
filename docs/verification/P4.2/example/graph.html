@@ -1,0 +1,880 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-wdCe3HCL+WYz+c3bz9n2GiB1W40DgAq4J/sjSY29O0Q='; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Dependency map · Read Codebase</title>
+<style>*{box-sizing:border-box}
+:root{--ink:#20243c;--soft:#626982;--line:#dfe2ec;--accent:#5947cb;--tint:#f0eeff;--paper:#f8f9fd;--mono:Consolas,"Liberation Mono",monospace}
+body{margin:0;color:var(--ink);font:14px/1.45 "Segoe UI",system-ui,sans-serif}
+button,input{font:inherit;color:inherit}
+button{display:inline-flex;align-items:center;justify-content:center;gap:7px;cursor:pointer;border:0;background:transparent;font-weight:550;padding:7px 10px;border-radius:7px}
+button:hover{background:#eff1f8}
+button:focus-visible,input:focus-visible,[tabindex]:focus-visible{outline:3px solid #3764de;outline-offset:-3px}
+[hidden]{display:none!important}
+i{display:inline-flex;flex:none;align-items:center;justify-content:center}
+i svg{width:18px;height:18px;stroke:currentColor;stroke-width:1.75;fill:none;stroke-linecap:round;stroke-linejoin:round}
+header,.bar,.toolbar,.search,.switch,#filters,footer,.float,.identity,.line,.row{display:flex;align-items:center}
+header{background:#20223c;color:white;padding:0 24px;height:64px;gap:12px}
+.mark{width:28px;height:28px;fill:currentColor;color:#b7abff}
+header strong{font-size:17px;letter-spacing:-.5px;white-space:nowrap}
+.divider{height:20px;width:1px;background:#4e516d;margin:0 8px}
+h1{font-size:15px;font-weight:450;color:#d8daed}
+#offline{margin-left:auto;color:#e0e4f3;font-size:13px;white-space:nowrap}
+#offline:before,.chip:before{content:"";display:inline-block;width:8px;height:8px;background:#53d3ac;border-radius:50%;margin-right:7px}
+#branch{border-left:1px solid #525570;padding-left:18px;margin-left:7px;max-width:22vw;color:#dfe2f4;white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
+#version,#proofVersion,kbd{font:600 13px var(--mono);border-radius:5px;padding:5px 8px}
+#version{background:#414263;color:#eeeaff}
+main{display:grid;grid-template-columns:minmax(0,1fr) clamp(324px,26vw,400px);height:calc(100dvh - 64px);min-height:520px}
+#workspace{position:relative;display:flex;flex-direction:column;min-width:0;background:var(--paper)}
+.toolbar{padding:16px 20px;gap:12px;background:white;border-bottom:1px solid var(--line)}
+.search{position:relative;flex:1;min-width:0;max-width:430px;margin-right:auto}
+.search i,kbd{position:absolute;pointer-events:none;color:var(--soft)}
+.search i{left:12px}
+kbd{right:10px;border:1px solid var(--line);padding:2px 6px;background:white}
+input{border:1px solid #d9dce7;background:#fafbfe;border-radius:9px;width:100%;padding:0 39px;height:40px}
+input::placeholder{color:var(--soft)}
+.switch{border-radius:9px;padding:3px;background:#eef0f6}
+.switch button{padding:6px 13px;color:var(--soft);font-size:13px}
+.switch [aria-pressed=true]{background:white;color:var(--accent);box-shadow:0 1px 4px #22234724}
+#help{padding:10px;color:var(--soft);border:1px solid var(--line)}
+#filters{padding:13px 20px;gap:6px;flex-wrap:wrap;z-index:1}
+#density{display:flex;align-items:center;padding:0 20px 9px;gap:6px;font-size:13px;color:var(--soft);flex-wrap:wrap}
+#density button{background:white;border:1px solid var(--line);padding:4px 10px;color:var(--accent);min-height:32px}
+#density #range{margin-right:auto}
+#density #previous,#density #next{font:20px/1 var(--mono);min-width:34px}
+#density button:disabled{color:var(--soft);opacity:.55}
+@media(max-width:760px){
+  #density{padding:0 12px 6px;font-size:12px}
+  #density #range{order:1;flex-basis:100%}
+  #density #densityMode{margin-right:auto}
+}
+.chip{border:1px solid var(--line);color:#515a71;background:white;font-size:13px;padding:6px 11px;border-radius:20px;gap:6px}
+.chip:before{background:var(--color);margin:0}
+.chip:first-child:before{display:none}
+.chip[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+.chip span{font-size:12px;opacity:.85}
+.backend{--color:#6351ce;--bg:#eeebff}
+.frontend{--color:#117d77;--bg:#def6ef}
+.worker{--color:#ad5a18;--bg:#fff0da}
+.data{--color:#256eb0;--bg:#e1f1ff}
+.other{--color:#596378;--bg:#e9edf5}
+#canvas{position:relative;flex:1;min-height:0;overflow:hidden;cursor:grab;touch-action:none;background-image:radial-gradient(#d7dbe8 .9px,transparent 1px);background-size:19px 19px}
+#canvas{overflow:clip}
+#canvas:active{cursor:grabbing}
+#world,#links{position:absolute;inset:0;overflow:visible;transform-origin:0 0}
+#world{width:0;height:0}
+#links{pointer-events:none}
+.node{position:absolute;background:#fff;box-shadow:0 3px 7px #3037540c,0 1px 2px #3037540f;border:1px solid #cdd3e2;border-radius:12px;justify-content:flex-start;gap:11px;padding:12px 13px;width:196px;height:72px;text-align:left}
+.node:hover,.node[aria-pressed=true]{background:white;border-color:var(--color);box-shadow:0 0 0 1px var(--color),0 0 0 5px var(--bg),0 6px 12px #30375414}
+.node[aria-pressed=true]:after{content:"";position:absolute;top:8px;right:8px;height:7px;width:7px;border-radius:50%;background:var(--color)}
+.tile{background:var(--bg);color:var(--color);height:36px;width:36px;border-radius:9px}
+.tile svg{width:21px;height:21px}
+.name{display:block;min-width:0}
+.name b,.name small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.name b{font:600 15px/1.5 var(--mono);letter-spacing:-.3px}
+.name small{color:var(--soft);font-size:12px;font-weight:400}
+.float{position:absolute;left:20px;bottom:59px;border-radius:10px;background:white;border:1px solid var(--line);box-shadow:0 3px 9px #2329400d;padding:3px}
+.float button{width:34px;height:34px;padding:6px}
+#fit{border-left:1px solid var(--line);border-radius:0 6px 6px 0;margin-left:3px}
+#scale{font:600 13px var(--mono);min-width:46px;text-align:center}
+footer{gap:12px;border-top:1px solid var(--line);justify-content:space-between;background:white;color:var(--soft);min-height:40px;font-size:12px;padding:8px 20px}
+#list{background:white;overflow:auto;flex:1}
+.row{border-top:1px solid var(--line);text-align:left;width:100%;justify-content:flex-start;padding:12px 20px;gap:12px;border-radius:0}
+.row[aria-pressed=true]{background:var(--tint)}
+.row em{font-style:normal;margin-left:auto;color:var(--color);font-size:13px}
+#empty{position:absolute;top:42%;text-align:center;width:100%;pointer-events:none}
+#empty strong{display:block;font-size:17px}
+#clear{color:var(--accent);margin-top:8px;pointer-events:auto}
+aside{display:flex;min-height:0;flex-direction:column;border-left:1px solid var(--line);overflow-wrap:anywhere}
+.bar{height:73px;padding:0 22px;gap:9px;border-bottom:1px solid var(--line);flex:none}
+.bar i{color:var(--accent)}
+h2{font-size:17px;margin:0;letter-spacing:-.35px}
+#proofVersion{margin-left:auto;color:var(--accent);background:var(--tint)}
+#inspector{overflow:auto;flex:1;padding:0 22px 24px}
+.identity{gap:12px;margin:22px 0 14px}
+.identity .name b,.identity .name small,.row .name b,.row .name small{white-space:normal;overflow-wrap:anywhere}
+.identity b{font:600 18px var(--mono)}
+.identity small{display:block;color:var(--soft);font:13px/1.6 var(--mono)}
+.line{font-size:12px;gap:10px;color:var(--soft);margin:8px 0 16px;flex-wrap:wrap}
+.badge{padding:4px 8px;border-radius:6px;background:var(--bg);color:var(--color);font-weight:600}
+h3{font-size:14px;margin:22px 0 6px;display:flex;align-items:center;gap:7px}
+h3 span{color:var(--soft);font-size:12px;font-weight:500}
+details{border-bottom:1px solid #e7e9f1}
+summary{cursor:pointer;padding:11px 0;font:600 13px/1.5 var(--mono)}
+summary::marker{color:#717995}
+summary small{display:block;margin-left:17px;color:var(--soft);font:12px/1.6 "Segoe UI",system-ui,sans-serif}
+details button,#clear{font-size:13px;padding:6px 9px;color:var(--accent);background:var(--tint);margin:4px 0 10px}
+.proof{background:#f6f7fb;border-left:3px solid #bdb5f4;padding:8px 10px;margin:0 0 9px;font:12px/1.5 var(--mono);white-space:pre-wrap}
+.proof strong{display:block;color:#4d41ac}
+p,#meta{color:var(--soft);font-size:13px}
+dialog{padding:24px;width:min(92vw,480px);color:var(--ink);border:1px solid var(--line);border-radius:16px;box-shadow:0 16px 65px #191b3d22}
+dialog::backdrop{background:#20223c55}
+dialog button{float:right;background:var(--tint);color:var(--accent)}
+dl{display:grid;grid-template-columns:100px auto;gap:10px;margin:24px 0}
+dt,#meta{font:13px/1.5 var(--mono);overflow-wrap:anywhere}
+dd{margin:0}
+@media(max-width:960px){
+ main{grid-template-columns:minmax(0,1fr) 295px}
+ .toolbar{gap:6px;padding:12px}
+ #filters{padding:10px 12px}
+ #hint,kbd{display:none}
+ .switch button{padding:6px 8px}
+ input{padding-right:10px}
+}
+@media(max-width:760px){
+ header{padding:0 14px;height:54px;gap:9px}
+ h1,.divider,#branch,#offline,.switch i{display:none}
+ #version{margin-left:auto}
+ main{display:block;height:auto}
+ #workspace{height:65dvh;min-height:475px}
+ #inspector{overflow:visible}
+ aside{border-left:0}
+ .bar{height:52px}
+ .chip{font-size:12px;padding:5px 8px}
+ .float{left:12px;bottom:51px}
+ input{font-size:14px}
+ .toolbar{flex-wrap:wrap}
+ .search{min-width:134px}
+ .name small,.row .name b{white-space:normal;overflow-wrap:anywhere}
+ .row{min-height:60px;padding:9px 14px}
+ .node .name small{white-space:nowrap}
+}
+
+#timeline{background:#fff;border-bottom:1px solid var(--line);padding:12px 20px;display:flex;align-items:center;gap:10px 16px;flex-wrap:wrap}
+.versionRow,#legend,.fileRow{display:flex;align-items:center;gap:10px}
+.versionRow{justify-content:space-between}
+#side0,#side1{font:600 14px var(--mono)}
+#swap{font-size:19px;line-height:20px;color:var(--accent);padding:5px}
+#swap:hover{background:#e2dffc}
+#fileChanges{color:var(--accent);font-size:13px;text-decoration:underline;text-underline-offset:3px}
+#legend{color:var(--soft);font-size:12px;flex-wrap:wrap;min-height:24px}
+#limited{font-size:13px;color:#7c480c;overflow-wrap:anywhere}
+.change{display:inline-block;font:600 12px/1.4 "Segoe UI",system-ui,sans-serif;border-radius:5px;padding:3px 7px;white-space:nowrap}
+.added{color:#066346;background:#d9f6e8}
+.removed{color:#a12841;background:#ffe3ea}
+.modified{color:#874509;background:#ffedcc}
+.node .change{position:absolute;top:-14px;left:12px;box-shadow:0 0 0 2px white}
+.node[data-change=added]{border-color:#108164}
+.node[data-change=removed]{border:1.5px dashed #bc394e}
+.node[data-change=modified]{border-color:#ae6115}
+.unknown{display:inline-grid;place-items:center;flex:none;width:18px;height:18px;background:#edf0f7;border:1px solid #cad0de;color:#444e68;font-size:12px;border-radius:50%}
+.node .unknown{position:absolute;bottom:5px;right:5px}
+.proofPicker{margin-bottom:12px}
+.proofPicker button{flex:1}
+button:disabled{opacity:.6;cursor:default}
+#meta{white-space:pre-wrap}
+#fileTitle{margin-right:62px}
+.fileRow{padding:10px 0;border-top:1px solid var(--line);font-size:13px;overflow-wrap:anywhere}
+.fileRow code{min-width:0}
+#timeline:not([hidden]) ~ .toolbar{padding-block:10px}
+@media(min-width:761px){
+  #workspace:has(#timeline:not([hidden])) #filters{padding-block:9px}
+  #workspace:has(#timeline:not([hidden])) .toolbar{order:-1}
+  #legend{margin-left:auto}
+}
+@media(max-width:760px){
+  #timeline{padding:10px 12px;gap:9px}
+  .versionRow{width:100%;gap:4px;flex-wrap:wrap}
+  #fileChanges{font-size:12px;padding:4px}
+  #legend{gap:5px 8px}
+  #workspace:has(#timeline:not([hidden])){height:76dvh;min-height:580px}
+  #timeline:not([hidden]) ~ #list .row{flex-wrap:wrap;gap:7px}
+  .row .name{flex:1;min-width:100px}
+}
+</style>
+</head>
+<body>
+<header>
+  <svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><path d="M6 7v18M6 16h12q7 0 7-8M6 16h12q7 0 7 8" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="6" cy="7" r="4"/><circle cx="6" cy="25" r="4"/><circle cx="25" cy="7" r="4"/><circle cx="25" cy="25" r="4"/></svg>
+  <strong>Read Codebase</strong><span class="divider"></span><h1>Dependency map</h1>
+  <span id="offline">Offline</span><span id="branch"></span><b id="version"></b>
+</header>
+<main>
+  <section id="workspace" aria-label="Module explorer">
+    <div id="timeline" hidden>
+      <div class="versionRow">
+        <div class="switch" role="group" aria-label="View snapshot or comparison">
+          <button id="side0"></button>
+          <button id="swap" aria-label="Reverse comparison">⇄</button>
+          <button id="side1"></button>
+          <button id="compare">Compare</button>
+        </div>
+        <button id="fileChanges"></button>
+      </div>
+      <div id="legend" role="group" aria-label="Module changes and link legend"></div>
+      <div id="limited" role="status" hidden></div>
+    </div>
+    <div class="toolbar">
+      <label class="search"><i data-icon="search"></i><input type="search" id="search" aria-label="Find a file or symbol" autocapitalize="off" autocomplete="off" placeholder="Find a file or symbol"><kbd>/</kbd></label>
+      <div class="switch" role="group" aria-label="View">
+        <button id="mapMode" aria-pressed="true"><i data-icon="map"></i>Graph</button>
+        <button id="listMode" aria-pressed="false"><i data-icon="list"></i>List</button>
+      </div>
+      <button id="help" title="Keyboard shortcuts" aria-label="Keyboard shortcuts"><i data-icon="keyboard"></i></button>
+    </div>
+    <div id="filters" role="group" aria-label="Filter by estimated layer"></div>
+    <div id="density" hidden>
+      <button id="densityMode"></button>
+      <span id="range" role="status"></span>
+      <button id="previous" aria-label="Previous neighbors">‹</button>
+      <button id="next" aria-label="Next neighbors">›</button>
+    </div>
+    <div id="canvas" aria-label="Dependencies between modules" role="group" tabindex="0">
+      <div id="world"><svg id="links" aria-hidden="true"></svg><div id="nodes"></div></div>
+    </div>
+    <div id="zoom" class="float">
+      <button id="minus" aria-label="Zoom out" title="Zoom out"><i data-icon="minus"></i></button>
+      <output id="scale" aria-label="Zoom"></output>
+      <button id="plus" aria-label="Zoom in" title="Zoom in"><i data-icon="plus"></i></button>
+      <button id="fit" aria-label="Fit graph" title="Fit graph"><i data-icon="fit"></i></button>
+    </div>
+    <div id="list" hidden></div>
+    <div id="empty" hidden><strong id="message"></strong><button id="clear">Clear filters</button></div>
+    <footer><span id="count" role="status"></span><span id="hint">Drag to pan · Scroll to zoom</span></footer>
+  </section>
+  <aside aria-label="Evidence panel" tabindex="-1">
+    <div class="bar"><i data-icon="inspect"></i><h2>Evidence</h2><span id="proofVersion"></span></div>
+    <div id="inspector"></div>
+  </aside>
+</main>
+<dialog aria-labelledby="helpTitle"><button id="close">Close</button><h2 id="helpTitle">Keyboard shortcuts</h2>
+<dl><dt>/</dt><dd>Search modules and symbols</dd><dt>Tab</dt><dd>Move between controls and modules</dd>
+<dt>Enter</dt><dd>Inspect a focused module</dd><dt>Arrow keys</dt><dd>Pan the graph</dd>
+<dt>+ / −</dt><dd>Zoom in or out</dd><dt>0</dt><dd>Fit the graph</dd>
+<dt>L</dt><dd>Switch between graph and list</dd><dt>E</dt><dd>Focus evidence</dd>
+<dt>Esc</dt><dd>Clear search or dismiss help</dd></dl>
+<p>Layers are estimated from folder names. Arrows show inferred dependencies from source to resolved target. Declarations, unknown targets and same-file links stay in the evidence panel. Static evidence does not establish runtime behavior.</p>
+<div id="meta"></div></dialog>
+<dialog id="filesDialog" aria-labelledby="fileTitle">
+  <button id="closeFiles">Close</button><h2 id="fileTitle">File changes</h2>
+  <p id="fileNote"></p><div id="fileRows"></div>
+</dialog>
+<noscript>Enable JavaScript locally or request architecture in Markdown for the text tables.</noscript>
+<script type="application/json" id="snapshot">{"project":"P-tickets","snapshot":"S003","lane":"local","profile":{"depth":"structural","parser":{"backend":"fastapi-1","calls":"direct-1","database":"python-data-1","events":"python-events-1","evidence":"lines-2","extractor":"syntax-3","frontend":"tsx-1","python":"ast","tree-sitter":"0.27.0","tree-sitter-typescript":"0.23.2"},"python":[3,12,10],"resolver":{"configs":"44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a","version":"local-1"},"scope":{"ignore_case":true,"max_bytes":1048576,"max_ignore_bytes":65536,"policy":"builtins-1","rules_hash":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"}},"graph_hash":"ce1897f4777e2261d9542a995b8c431b8ea6939475fdcbc81a1abe75ed53df59","graph":{"backend":[{"evidence":["E-0541ad7688e8ca5180a99aac5977e4251f473fd32b8f21b9446c74a6087515ea","E-587f43669faa54bf7813184ae19e6ff7b52a823aa0221f571bb7bf9f695cbdb0"],"factory":"APIRouter","kind":"router","name":"router","prefix":"/tickets","site":"E-587f43669faa54bf7813184ae19e6ff7b52a823aa0221f571bb7bf9f695cbdb0","source":"N-1082cef1f60e1349ad3e89f357c2b25382f524e0f0e375ac0cb40ab952bec5bc-1","status":"EXTRACTED"},{"evidence":["E-1de1717e3b11e6b8e21060bdd66a78c975cd3d68d485e5407a362da51b7e6cfe","E-87d8d1469bfd2f35b29a5a292883076519808961f09cc93452834ba11b8e33ee"],"factory":"FastAPI","kind":"app","name":"app","prefix":"","site":"E-87d8d1469bfd2f35b29a5a292883076519808961f09cc93452834ba11b8e33ee","source":"N-21c1ceb386cae869c61cfd4f8e2d244fe8ac1494d6e8fcdd4f0e7a6fb8182fa3-1","status":"EXTRACTED"},{"evidence":["E-4271beebe5a9b46be28ab59143e5c5bdf4cb1cf36a29e5bf34a1453c8dc098e9","E-9fca70f53fd2e053119bf5d98b2ff9f9624dba2b011f811542bf8a1c67cd3b12","E-c8e3bcdcf02149cacbfe727e603ad0b11650c47eb6fa768263a39f98379ca8a7"],"kind":"route","methods":["GET"],"name":"list_tickets","owner":"N-1082cef1f60e1349ad3e89f357c2b25382f524e0f0e375ac0cb40ab952bec5bc-1","path":"","receiver":"router","site":"E-9fca70f53fd2e053119bf5d98b2ff9f9624dba2b011f811542bf8a1c67cd3b12","source":"N-74249656dc4262f300c4a1fa60de8374a83b1c0e8433d68cd2915c286210a972-1","status":"INFERRED","target":"N-7bc30b9cb8147c4b214e542704158182464546f2e4376665b6717e0119a1d546-1"},{"evidence":["E-52afee8e580f714cd24d612d5e3b4cd262aaf2df05d0e51ffc94dd6699decdfb"],"kind":"dependency","name":"require_user","reason":"unresolved_dependency","site":"E-52afee8e580f714cd24d612d5e3b4cd262aaf2df05d0e51ffc94dd6699decdfb","source":"N-7bc30b9cb8147c4b214e542704158182464546f2e4376665b6717e0119a1d546-1","status":"UNKNOWN"},{"evidence":["E-7c1a7b79628ba0dc8ed326dd141a1336c061ef34b82919a3cf733737b52f2fdf","E-b8012d00ab87e3f1afe8f67e0d7f513c61d84aa4df11fac64cb130a0d9092546","E-c1d547f547dbf5a1bea6cbe91bc54fe0c0db0dafba6aac4f4e53c2004eae7ece","E-c8e3bcdcf02149cacbfe727e603ad0b11650c47eb6fa768263a39f98379ca8a7"],"kind":"include","name":"router","owner":"N-21c1ceb386cae869c61cfd4f8e2d244fe8ac1494d6e8fcdd4f0e7a6fb8182fa3-1","prefix":"","receiver":"app","site":"E-c1d547f547dbf5a1bea6cbe91bc54fe0c0db0dafba6aac4f4e53c2004eae7ece","source":"N-73c3b80717149e191d9e0e8629e5e9cffbc02b1f9a5c247b47514bdbd1c9bfaf-1","status":"INFERRED","target":"N-1082cef1f60e1349ad3e89f357c2b25382f524e0f0e375ac0cb40ab952bec5bc-1"},{"evidence":["E-8632ca39113210e240b1df65064ae7e97e31269027f19d65e592454de93e88df"],"kind":"role","operator":"==","role":"admin","site":"E-8632ca39113210e240b1df65064ae7e97e31269027f19d65e592454de93e88df","source":"N-3b1522bfe531c1de887e307db4ba73bcd559b6e7e616b7bb9598a121cbb0bf63-1","status":"EXTRACTED"},{"evidence":["E-faafe496e225edac64d4975b92e286bb34ac36dfd60c026fb7bb9c5d7c48c54e"],"kind":"role","operator":"==","role":"member","site":"E-faafe496e225edac64d4975b92e286bb34ac36dfd60c026fb7bb9c5d7c48c54e","source":"N-3b1522bfe531c1de887e307db4ba73bcd559b6e7e616b7bb9598a121cbb0bf63-1","status":"EXTRACTED"}],"cycles":[],"database":[],"edges":[{"evidence":["E-d59d7e512462791cc6fe58087af9288991808085589c0d57b09aee99a9193c46"],"kind":"declares","method":"syntax","source":"N-0b90db94dc7046d2af508a1cf7ddef07e925878807aa834aa4ab6ce315f443b6-1","status":"EXTRACTED","target":"N-ccaf64f24c608033718e2c9b058357da00ee5d6646e41c20b459a282fa34a36a-1"},{"evidence":["E-2bd1db9a1de46731756e4c544dd6897d011cb60a52834ecc9ee0ef79aac6d1c0","E-3d314c79f3abcb5be8e3319799e76594b42935ea05c2fe67884694c88ef75b8f","E-c5731ea51c1f80a2e22a709a9765b793c68286838f33fe88029169e179ae946f"],"kind":"calls","method":"direct-1","reason":"unique_static_binding","source":"N-1fd2511cf1b513e8a43d0bf02daf254007ffd9eee4c52d9274ba818902ffa8f9-1","status":"INFERRED","target":"N-5231c4833e78bfce8c3a78e67e0a8f661af26f4fffecd8c539a5d4cf09c0055d-1"},{"evidence":["E-f221d941d436d272361e5a54a8eea2b626a694d494bee9064787bd30ceef1aed"],"kind":"declares","method":"syntax","source":"N-1fd2511cf1b513e8a43d0bf02daf254007ffd9eee4c52d9274ba818902ffa8f9-1","status":"EXTRACTED","target":"N-f78a2f0bd937941790c02ea5a18da071a978a0b95e47b52015f61d4a1b40c7d6-1"},{"evidence":["E-faa7d3a43c23d950f9c3d77de1752700a6ceda5c187dbae4c6c207e590055bcb"],"kind":"declares","method":"syntax","source":"N-315ab46beef0a08682caa9be832e405689f24008d94eda43de4ae9dfe1eb0467-1","status":"EXTRACTED","target":"N-8923fedeb99583c9b471a60b7f98efc97e3a6602b6d3fe421d79e220923c02a3-1"},{"evidence":["E-fe411de380ed0e0dcda342f08368fc4e31f281b674244b31d990dc13a90fa2f1"],"kind":"declares","method":"syntax","source":"N-315ab46beef0a08682caa9be832e405689f24008d94eda43de4ae9dfe1eb0467-1","status":"EXTRACTED","target":"N-c649230785a9f30630b3a0ddbae82d458c1f0d32f9c5ca84ee9534f1009348bb-1"},{"evidence":["E-94eefc8a0396d7c70885cdff9d04c90bb4f2540f06c9842b2b9bc8f3779f3387"],"kind":"declares","method":"syntax","source":"N-3b1522bfe531c1de887e307db4ba73bcd559b6e7e616b7bb9598a121cbb0bf63-1","status":"EXTRACTED","target":"N-5f397abc58bad0bbe5ddef8bbe32161f925ed565283a9dae0dc5d26ab9362f54-1"},{"evidence":["E-478e3e5f15ef2a3c20835627e1e72a1074433b3573009f048c86fb264a1f8569"],"kind":"declares","method":"syntax","source":"N-3b1522bfe531c1de887e307db4ba73bcd559b6e7e616b7bb9598a121cbb0bf63-1","status":"EXTRACTED","target":"N-5f397abc58bad0bbe5ddef8bbe32161f925ed565283a9dae0dc5d26ab9362f54-2"},{"evidence":["E-c7f18aebf14ea38a9f3420d0f3c01c16710fa144ee0f072ea549cebbd1632887"],"kind":"declares","method":"syntax","source":"N-3b1522bfe531c1de887e307db4ba73bcd559b6e7e616b7bb9598a121cbb0bf63-1","status":"EXTRACTED","target":"N-5f397abc58bad0bbe5ddef8bbe32161f925ed565283a9dae0dc5d26ab9362f54-3"},{"evidence":["E-4ef7e5cdc85514ea2f0d1e8547c8ca5c3a37fbe000d7fe68b80d7d7032ff7252"],"kind":"declares","method":"syntax","source":"N-5231c4833e78bfce8c3a78e67e0a8f661af26f4fffecd8c539a5d4cf09c0055d-1","status":"EXTRACTED","target":"N-a0e886267f1eccb56369ef46e55797a6d9d89d29f587246fa6ade09f8fcaf005-1"},{"evidence":["E-7c1a7b79628ba0dc8ed326dd141a1336c061ef34b82919a3cf733737b52f2fdf"],"kind":"declares","method":"syntax","source":"N-73c3b80717149e191d9e0e8629e5e9cffbc02b1f9a5c247b47514bdbd1c9bfaf-1","status":"EXTRACTED","target":"N-21c1ceb386cae869c61cfd4f8e2d244fe8ac1494d6e8fcdd4f0e7a6fb8182fa3-1"},{"evidence":["E-b8012d00ab87e3f1afe8f67e0d7f513c61d84aa4df11fac64cb130a0d9092546","E-c8e3bcdcf02149cacbfe727e603ad0b11650c47eb6fa768263a39f98379ca8a7"],"kind":"imports","method":"local-1","reason":"unique_static_binding","source":"N-73c3b80717149e191d9e0e8629e5e9cffbc02b1f9a5c247b47514bdbd1c9bfaf-1","status":"INFERRED","target":"N-1082cef1f60e1349ad3e89f357c2b25382f524e0f0e375ac0cb40ab952bec5bc-1"},{"evidence":["E-c8e3bcdcf02149cacbfe727e603ad0b11650c47eb6fa768263a39f98379ca8a7"],"kind":"declares","method":"syntax","source":"N-74249656dc4262f300c4a1fa60de8374a83b1c0e8433d68cd2915c286210a972-1","status":"EXTRACTED","target":"N-1082cef1f60e1349ad3e89f357c2b25382f524e0f0e375ac0cb40ab952bec5bc-1"},{"evidence":["E-4271beebe5a9b46be28ab59143e5c5bdf4cb1cf36a29e5bf34a1453c8dc098e9"],"kind":"declares","method":"syntax","source":"N-74249656dc4262f300c4a1fa60de8374a83b1c0e8433d68cd2915c286210a972-1","status":"EXTRACTED","target":"N-7bc30b9cb8147c4b214e542704158182464546f2e4376665b6717e0119a1d546-1"},{"evidence":["E-a97c0ab5b7cf2d01b19d91d5668c1488d00e3fdcd40ebeb879265771587f66b1","E-c496f1fdd5507f3241fface497aa6e09fd88cef36c695a257719e50c70dd79af"],"kind":"imports","method":"local-1","reason":"unique_static_binding","source":"N-74249656dc4262f300c4a1fa60de8374a83b1c0e8433d68cd2915c286210a972-1","status":"INFERRED","target":"N-3b1522bfe531c1de887e307db4ba73bcd559b6e7e616b7bb9598a121cbb0bf63-1"},{"evidence":["E-c35f9a20c7787efe6ef37e06247f9a9ab6db9732559855e020e725f209bdb764","E-fe411de380ed0e0dcda342f08368fc4e31f281b674244b31d990dc13a90fa2f1"],"kind":"imports","method":"local-1","reason":"unique_static_binding","source":"N-74249656dc4262f300c4a1fa60de8374a83b1c0e8433d68cd2915c286210a972-1","status":"INFERRED","target":"N-c649230785a9f30630b3a0ddbae82d458c1f0d32f9c5ca84ee9534f1009348bb-1"},{"evidence":["E-d59d7e512462791cc6fe58087af9288991808085589c0d57b09aee99a9193c46","E-e136529002881ee707f33bab210b7a7053f2b0c10048241ec1f141dd09f19b8a"],"kind":"imports","method":"local-1","reason":"unique_static_binding","source":"N-74249656dc4262f300c4a1fa60de8374a83b1c0e8433d68cd2915c286210a972-1","status":"INFERRED","target":"N-ccaf64f24c608033718e2c9b058357da00ee5d6646e41c20b459a282fa34a36a-1"},{"evidence":["E-6a3307025c03407951c3825ea5cbba45f1f9195392c58697626ce66f533fd5a4","E-a97c0ab5b7cf2d01b19d91d5668c1488d00e3fdcd40ebeb879265771587f66b1","E-c496f1fdd5507f3241fface497aa6e09fd88cef36c695a257719e50c70dd79af"],"kind":"calls","method":"direct-1","reason":"unique_static_binding","source":"N-7bc30b9cb8147c4b214e542704158182464546f2e4376665b6717e0119a1d546-1","status":"INFERRED","target":"N-3b1522bfe531c1de887e307db4ba73bcd559b6e7e616b7bb9598a121cbb0bf63-1"},{"evidence":["E-b312f851f20fee8fa13fd11111f87f1b4de215818dd42e8190380f6df9c5faed","E-c35f9a20c7787efe6ef37e06247f9a9ab6db9732559855e020e725f209bdb764","E-fe411de380ed0e0dcda342f08368fc4e31f281b674244b31d990dc13a90fa2f1"],"kind":"calls","method":"direct-1","reason":"unique_static_binding","source":"N-7bc30b9cb8147c4b214e542704158182464546f2e4376665b6717e0119a1d546-1","status":"INFERRED","target":"N-c649230785a9f30630b3a0ddbae82d458c1f0d32f9c5ca84ee9534f1009348bb-1"},{"evidence":["E-266d5bf3116e10be4a28f068a14b241871aa06f0eee0a5509a55482ea3611007","E-d59d7e512462791cc6fe58087af9288991808085589c0d57b09aee99a9193c46","E-e136529002881ee707f33bab210b7a7053f2b0c10048241ec1f141dd09f19b8a"],"kind":"calls","method":"direct-1","reason":"unique_static_binding","source":"N-7bc30b9cb8147c4b214e542704158182464546f2e4376665b6717e0119a1d546-1","status":"INFERRED","target":"N-ccaf64f24c608033718e2c9b058357da00ee5d6646e41c20b459a282fa34a36a-1"},{"evidence":["E-ed8d46657a0769d473d58c3b24c43eddff72c3557c919260a9cd15ba971089e0"],"kind":"declares","method":"syntax","source":"N-7bc30b9cb8147c4b214e542704158182464546f2e4376665b6717e0119a1d546-1","status":"EXTRACTED","target":"N-6c9ed22daec4b5a3ff47df575339db3e678ac099944a3cf8150c9c0c1251ad66-1"},{"evidence":["E-5ec98e50922a1eb8814bb6d8aa673eff6df20902375985fbadb201e6f29fb49d"],"kind":"declares","method":"syntax","source":"N-7bc30b9cb8147c4b214e542704158182464546f2e4376665b6717e0119a1d546-1","status":"EXTRACTED","target":"N-e386dd451db12e28c85974361e469aa922c90d563c5c1c946a47d161a368affe-1"},{"evidence":["E-70700c94aca40207f632971da38fba77ec2e1a076cc8c1dbdc79b83926597ed4"],"kind":"declares","method":"syntax","source":"N-8d66b29442fa7a50e8ab300e6124c9475a7d4444b56eda75515f184833b5a3a6-1","status":"EXTRACTED","target":"N-a23d69e81dde692d7d95f4e9e79ca072f33ea2b26de29f61381acf9ee987d51d-1"},{"evidence":["E-d10ab78475bab603a5b894d8a8cf9328c7c3f74c5f9b5f34f6d73dba54bcaefe"],"kind":"declares","method":"syntax","source":"N-b9c8d615b3ff1988f8a54160e4a01704802439cad30f453e49682a7baeec2346-1","status":"EXTRACTED","target":"N-1fd2511cf1b513e8a43d0bf02daf254007ffd9eee4c52d9274ba818902ffa8f9-1"},{"evidence":["E-3d314c79f3abcb5be8e3319799e76594b42935ea05c2fe67884694c88ef75b8f","E-c5731ea51c1f80a2e22a709a9765b793c68286838f33fe88029169e179ae946f"],"kind":"imports","method":"local-1","reason":"unique_static_binding","source":"N-b9c8d615b3ff1988f8a54160e4a01704802439cad30f453e49682a7baeec2346-1","status":"INFERRED","target":"N-5231c4833e78bfce8c3a78e67e0a8f661af26f4fffecd8c539a5d4cf09c0055d-1"},{"evidence":["E-c496f1fdd5507f3241fface497aa6e09fd88cef36c695a257719e50c70dd79af"],"kind":"declares","method":"syntax","source":"N-bb280b1d3cc3d073cef544cd9c73b4a580ef4af36fa29f72557f615bb64cc184-1","status":"EXTRACTED","target":"N-3b1522bfe531c1de887e307db4ba73bcd559b6e7e616b7bb9598a121cbb0bf63-1"},{"evidence":["E-c5731ea51c1f80a2e22a709a9765b793c68286838f33fe88029169e179ae946f"],"kind":"declares","method":"syntax","source":"N-dcf3c2cc58452695e78e5ac6671b146966964ad93e040f76f4c519f724603761-1","status":"EXTRACTED","target":"N-5231c4833e78bfce8c3a78e67e0a8f661af26f4fffecd8c539a5d4cf09c0055d-1"}],"events":[{"dynamic_queue":false,"evidence":["E-96e756f26b8235e14d8bf5d1c63fa398f6953cb8dbea2160b9cbc173e8786bd9"],"kind":"publish","namespace":"broker","operation":"publish","provider":"broker","queue":null,"site":"E-96e756f26b8235e14d8bf5d1c63fa398f6953cb8dbea2160b9cbc173e8786bd9","source":"N-ccaf64f24c608033718e2c9b058357da00ee5d6646e41c20b459a282fa34a36a-1","status":"EXTRACTED","topic":"tickets.listed"},{"dynamic_queue":false,"evidence":["E-e98a91e85642ead1066ace60c2bd793155692efda1a97e1a6be2deb43a8a4a71"],"kind":"consumer","namespace":"broker","operation":"consume","provider":"broker","queue":null,"site":"E-e98a91e85642ead1066ace60c2bd793155692efda1a97e1a6be2deb43a8a4a71","source":"N-a23d69e81dde692d7d95f4e9e79ca072f33ea2b26de29f61381acf9ee987d51d-1","status":"EXTRACTED","topic":"tickets.listed"}],"evidence":[{"hash":"19d8a1391c7162f4422a58304e86067a78a298422ffc12ba41ede9ca8aef71e0","id":"E-0541ad7688e8ca5180a99aac5977e4251f473fd32b8f21b9446c74a6087515ea","lines":[4,4],"path":"service/routes.py","symbol":"APIRouter"},{"hash":"19d8a1391c7162f4422a58304e86067a78a298422ffc12ba41ede9ca8aef71e0","id":"E-08609ba4e7b194e00b8a2f7578df8cf97ecb49b5ac5487a43e09d98771397009","lines":[5,5],"path":"service/routes.py","symbol":"require_user"},{"hash":"19d8a1391c7162f4422a58304e86067a78a298422ffc12ba41ede9ca8aef71e0","id":"E-0c10fbd9b2d0cbe59055f7af62db58ff9c0299385da8a5e7bd39ea5d88f4ef4a","lines":[1,13],"path":"service/routes.py","symbol":"service/routes.py"},{"hash":"2af0822aba8322ce7664fcb4c03ddf2d9861b925bf5ae83eb0cfffcb6006ea50","id":"E-1de1717e3b11e6b8e21060bdd66a78c975cd3d68d485e5407a362da51b7e6cfe","lines":[1,1],"path":"service/app.py","symbol":"FastAPI"},{"hash":"0b4adb1c4509c9bba8787fab930825518e064c2c8d6115ddb32902b4f44e2efa","id":"E-1e8fe41c53230aa529f5fe5e15d9d76db1ed6cc69a3c1a1e3882a723996be0b7","lines":[4,4],"path":"web/client.ts","role":"call","symbol":"response.json"},{"hash":"19d8a1391c7162f4422a58304e86067a78a298422ffc12ba41ede9ca8aef71e0","id":"E-266d5bf3116e10be4a28f068a14b241871aa06f0eee0a5509a55482ea3611007","lines":[12,12],"path":"service/routes.py","role":"call","symbol":"emit_audit"},{"hash":"2b6115276e85cbe856b68c51ca23fead8c8d03a028625527a36a480703413240","id":"E-2bd1db9a1de46731756e4c544dd6897d011cb60a52834ecc9ee0ef79aac6d1c0","lines":[3,3],"path":"web/Board.tsx","role":"call","symbol":"loadTickets"},{"hash":"0b4adb1c4509c9bba8787fab930825518e064c2c8d6115ddb32902b4f44e2efa","id":"E-381c31395736d77b593380934887f6bd006a06603397a7b0b0890878828e94be","lines":[3,3],"path":"web/client.ts","role":"frontend","symbol":"guard"},{"hash":"2b6115276e85cbe856b68c51ca23fead8c8d03a028625527a36a480703413240","id":"E-3d314c79f3abcb5be8e3319799e76594b42935ea05c2fe67884694c88ef75b8f","lines":[1,1],"path":"web/Board.tsx","symbol":"loadTickets"},{"hash":"19d8a1391c7162f4422a58304e86067a78a298422ffc12ba41ede9ca8aef71e0","id":"E-4271beebe5a9b46be28ab59143e5c5bdf4cb1cf36a29e5bf34a1453c8dc098e9","lines":[9,13],"path":"service/routes.py","symbol":"list_tickets"},{"hash":"923c91ea082d3d6ab61af9fbdd598d1e3eb8f2dd8c94085ae9d0a89332d93f18","id":"E-478e3e5f15ef2a3c20835627e1e72a1074433b3573009f048c86fb264a1f8569","lines":[5,5],"path":"service/policy.py","symbol":"visible_rows.visible"},{"hash":"0b4adb1c4509c9bba8787fab930825518e064c2c8d6115ddb32902b4f44e2efa","id":"E-4ef7e5cdc85514ea2f0d1e8547c8ca5c3a37fbe000d7fe68b80d7d7032ff7252","lines":[2,2],"path":"web/client.ts","symbol":"loadTickets.response"},{"hash":"2b6115276e85cbe856b68c51ca23fead8c8d03a028625527a36a480703413240","id":"E-517ab684af29aaf6d5ab0a1fed93454bfa748b300e110b8ed8267e94c9b9e9b8","lines":[1,6],"path":"web/Board.tsx","symbol":"web/Board.tsx"},{"hash":"19d8a1391c7162f4422a58304e86067a78a298422ffc12ba41ede9ca8aef71e0","id":"E-52afee8e580f714cd24d612d5e3b4cd262aaf2df05d0e51ffc94dd6699decdfb","lines":[9,9],"path":"service/routes.py","role":"backend","symbol":"dependency@23"},{"hash":"19d8a1391c7162f4422a58304e86067a78a298422ffc12ba41ede9ca8aef71e0","id":"E-587f43669faa54bf7813184ae19e6ff7b52a823aa0221f571bb7bf9f695cbdb0","lines":[7,7],"path":"service/routes.py","role":"backend","symbol":"router@10"},{"hash":"2af0822aba8322ce7664fcb4c03ddf2d9861b925bf5ae83eb0cfffcb6006ea50","id":"E-59065b564798eb37bc00feb0c76ba91fc00ffed705129cee2783ccd92b31cfd7","lines":[1,4],"path":"service/app.py","symbol":"service/app.py"},{"hash":"76611c64e1df42625a4e01a2ab850fce4e96c070562ad18bf9cc42d75f2043ba","id":"E-5ab7abf1e62cda8188f63c8699014db0e257c00aeb82ea5d90fdd0c74e7ca713","lines":[1,2],"path":"service/store.py","symbol":"service/store.py"},{"hash":"19d8a1391c7162f4422a58304e86067a78a298422ffc12ba41ede9ca8aef71e0","id":"E-5ec98e50922a1eb8814bb6d8aa673eff6df20902375985fbadb201e6f29fb49d","lines":[10,10],"path":"service/routes.py","symbol":"list_tickets.rows"},{"hash":"66f18d1b831467178943bdd7a4971a0754772257194ebca32a97513a24607044","id":"E-60ad3219331d1f665ae546883120b75815ca2c9e24503d0704a1d1d17d6d2646","lines":[1,2],"path":"service/events.py","symbol":"service/events.py"},{"hash":"19d8a1391c7162f4422a58304e86067a78a298422ffc12ba41ede9ca8aef71e0","id":"E-6a3307025c03407951c3825ea5cbba45f1f9195392c58697626ce66f533fd5a4","lines":[11,11],"path":"service/routes.py","role":"call","symbol":"visible_rows"},{"hash":"2af0822aba8322ce7664fcb4c03ddf2d9861b925bf5ae83eb0cfffcb6006ea50","id":"E-6d904cc41be5479cb30a5075f8ac3158345d90a2b2320aa5c6b6328a4cd364cd","lines":[4,4],"path":"service/app.py","role":"call","symbol":"app.include_router"},{"hash":"07c132331743285e10deef7aaac36df7f566e132be508ce6aede2f429ac48259","id":"E-70700c94aca40207f632971da38fba77ec2e1a076cc8c1dbdc79b83926597ed4","lines":[3,3],"path":"worker/audit.py","symbol":"record_audit"},{"hash":"2af0822aba8322ce7664fcb4c03ddf2d9861b925bf5ae83eb0cfffcb6006ea50","id":"E-7c1a7b79628ba0dc8ed326dd141a1336c061ef34b82919a3cf733737b52f2fdf","lines":[3,3],"path":"service/app.py","symbol":"app"},{"hash":"07c132331743285e10deef7aaac36df7f566e132be508ce6aede2f429ac48259","id":"E-7d8dbb797cd07a34b74d65ba8fc875a9f1765bfa24529b8ae63e0b7eb4f84f95","lines":[1,3],"path":"worker/audit.py","symbol":"worker/audit.py"},{"hash":"923c91ea082d3d6ab61af9fbdd598d1e3eb8f2dd8c94085ae9d0a89332d93f18","id":"E-8632ca39113210e240b1df65064ae7e97e31269027f19d65e592454de93e88df","lines":[2,2],"path":"service/policy.py","role":"backend","symbol":"role@8"},{"hash":"2af0822aba8322ce7664fcb4c03ddf2d9861b925bf5ae83eb0cfffcb6006ea50","id":"E-87d8d1469bfd2f35b29a5a292883076519808961f09cc93452834ba11b8e33ee","lines":[3,3],"path":"service/app.py","role":"backend","symbol":"app@7"},{"hash":"923c91ea082d3d6ab61af9fbdd598d1e3eb8f2dd8c94085ae9d0a89332d93f18","id":"E-94eefc8a0396d7c70885cdff9d04c90bb4f2540f06c9842b2b9bc8f3779f3387","lines":[3,3],"path":"service/policy.py","symbol":"visible_rows.visible"},{"hash":"66f18d1b831467178943bdd7a4971a0754772257194ebca32a97513a24607044","id":"E-96e756f26b8235e14d8bf5d1c63fa398f6953cb8dbea2160b9cbc173e8786bd9","lines":[2,2],"path":"service/events.py","role":"events","symbol":"publish@19"},{"hash":"07c132331743285e10deef7aaac36df7f566e132be508ce6aede2f429ac48259","id":"E-9736a52528ec47fbf470f795aeb963769676da70c3fedd975bff62ca70ec85b1","lines":[1,1],"path":"worker/audit.py","symbol":"consume"},{"hash":"19d8a1391c7162f4422a58304e86067a78a298422ffc12ba41ede9ca8aef71e0","id":"E-9fca70f53fd2e053119bf5d98b2ff9f9624dba2b011f811542bf8a1c67cd3b12","lines":[8,8],"path":"service/routes.py","role":"backend","symbol":"route@2"},{"hash":"2b6115276e85cbe856b68c51ca23fead8c8d03a028625527a36a480703413240","id":"E-a163017c10b5e9c404e2e14de03141a87f2b260f768800eff28f8402babcb7ad","lines":[4,4],"path":"web/Board.tsx","role":"frontend","symbol":"guard"},{"hash":"19d8a1391c7162f4422a58304e86067a78a298422ffc12ba41ede9ca8aef71e0","id":"E-a97c0ab5b7cf2d01b19d91d5668c1488d00e3fdcd40ebeb879265771587f66b1","lines":[2,2],"path":"service/routes.py","symbol":"visible_rows"},{"hash":"19d8a1391c7162f4422a58304e86067a78a298422ffc12ba41ede9ca8aef71e0","id":"E-b312f851f20fee8fa13fd11111f87f1b4de215818dd42e8190380f6df9c5faed","lines":[10,10],"path":"service/routes.py","role":"call","symbol":"fetch_rows"},{"hash":"2af0822aba8322ce7664fcb4c03ddf2d9861b925bf5ae83eb0cfffcb6006ea50","id":"E-b8012d00ab87e3f1afe8f67e0d7f513c61d84aa4df11fac64cb130a0d9092546","lines":[2,2],"path":"service/app.py","symbol":"router"},{"hash":"2af0822aba8322ce7664fcb4c03ddf2d9861b925bf5ae83eb0cfffcb6006ea50","id":"E-c1d547f547dbf5a1bea6cbe91bc54fe0c0db0dafba6aac4f4e53c2004eae7ece","lines":[4,4],"path":"service/app.py","role":"backend","symbol":"include@1"},{"hash":"19d8a1391c7162f4422a58304e86067a78a298422ffc12ba41ede9ca8aef71e0","id":"E-c35f9a20c7787efe6ef37e06247f9a9ab6db9732559855e020e725f209bdb764","lines":[3,3],"path":"service/routes.py","symbol":"fetch_rows"},{"hash":"923c91ea082d3d6ab61af9fbdd598d1e3eb8f2dd8c94085ae9d0a89332d93f18","id":"E-c496f1fdd5507f3241fface497aa6e09fd88cef36c695a257719e50c70dd79af","lines":[1,8],"path":"service/policy.py","symbol":"visible_rows"},{"hash":"0b4adb1c4509c9bba8787fab930825518e064c2c8d6115ddb32902b4f44e2efa","id":"E-c5731ea51c1f80a2e22a709a9765b793c68286838f33fe88029169e179ae946f","lines":[1,5],"path":"web/client.ts","symbol":"loadTickets"},{"hash":"923c91ea082d3d6ab61af9fbdd598d1e3eb8f2dd8c94085ae9d0a89332d93f18","id":"E-c7f18aebf14ea38a9f3420d0f3c01c16710fa144ee0f072ea549cebbd1632887","lines":[7,7],"path":"service/policy.py","symbol":"visible_rows.visible"},{"hash":"19d8a1391c7162f4422a58304e86067a78a298422ffc12ba41ede9ca8aef71e0","id":"E-c8e3bcdcf02149cacbfe727e603ad0b11650c47eb6fa768263a39f98379ca8a7","lines":[7,7],"path":"service/routes.py","symbol":"router"},{"hash":"0b4adb1c4509c9bba8787fab930825518e064c2c8d6115ddb32902b4f44e2efa","id":"E-cd52e280183c376e7e6056cca520519c22f51c369642777010b522c6aa7819c4","lines":[2,2],"path":"web/client.ts","role":"frontend","symbol":"request"},{"hash":"19d8a1391c7162f4422a58304e86067a78a298422ffc12ba41ede9ca8aef71e0","id":"E-ce5acc19eb32cbfd8201dc5c830f2fc295958befa38b4dc3a2638719d0ba4f70","lines":[7,7],"path":"service/routes.py","role":"call","symbol":"APIRouter"},{"hash":"2b6115276e85cbe856b68c51ca23fead8c8d03a028625527a36a480703413240","id":"E-d10ab78475bab603a5b894d8a8cf9328c7c3f74c5f9b5f34f6d73dba54bcaefe","lines":[2,6],"path":"web/Board.tsx","symbol":"Board"},{"hash":"2b6115276e85cbe856b68c51ca23fead8c8d03a028625527a36a480703413240","id":"E-d427074b7a06e49f1e9caf31399e092707b32620e45ba3c6e449ca72335e3927","lines":[5,5],"path":"web/Board.tsx","role":"call","symbol":"web/Board.tsx"},{"hash":"66f18d1b831467178943bdd7a4971a0754772257194ebca32a97513a24607044","id":"E-d59d7e512462791cc6fe58087af9288991808085589c0d57b09aee99a9193c46","lines":[2,2],"path":"service/events.py","symbol":"emit_audit"},{"hash":"0b4adb1c4509c9bba8787fab930825518e064c2c8d6115ddb32902b4f44e2efa","id":"E-d6a9bd47d38e5a34700b572f91b8de77fb34fb73e3e4b9738a2452cdadf37cc8","lines":[1,5],"path":"web/client.ts","symbol":"web/client.ts"},{"hash":"19d8a1391c7162f4422a58304e86067a78a298422ffc12ba41ede9ca8aef71e0","id":"E-e136529002881ee707f33bab210b7a7053f2b0c10048241ec1f141dd09f19b8a","lines":[1,1],"path":"service/routes.py","symbol":"emit_audit"},{"hash":"66f18d1b831467178943bdd7a4971a0754772257194ebca32a97513a24607044","id":"E-e213c23b9546caa495d4a1474633d96f81dfff8df6a267a1f1289ffb65ab894b","lines":[2,2],"path":"service/events.py","role":"call","symbol":"publish"},{"hash":"2b6115276e85cbe856b68c51ca23fead8c8d03a028625527a36a480703413240","id":"E-e67c4fd945a41717c7af9961ea6d23a9e3ff93d3be9f2485caa03022df84d015","lines":[4,4],"path":"web/Board.tsx","role":"frontend","symbol":"component"},{"hash":"07c132331743285e10deef7aaac36df7f566e132be508ce6aede2f429ac48259","id":"E-e98a91e85642ead1066ace60c2bd793155692efda1a97e1a6be2deb43a8a4a71","lines":[2,2],"path":"worker/audit.py","role":"events","symbol":"consumer@2"},{"hash":"19d8a1391c7162f4422a58304e86067a78a298422ffc12ba41ede9ca8aef71e0","id":"E-ec977048b086222ce0e673f9b3938a5b9cc44f5a510f812465e062797cac7fbf","lines":[4,4],"path":"service/routes.py","symbol":"Depends"},{"hash":"19d8a1391c7162f4422a58304e86067a78a298422ffc12ba41ede9ca8aef71e0","id":"E-ed8d46657a0769d473d58c3b24c43eddff72c3557c919260a9cd15ba971089e0","lines":[11,11],"path":"service/routes.py","symbol":"list_tickets.visible"},{"hash":"923c91ea082d3d6ab61af9fbdd598d1e3eb8f2dd8c94085ae9d0a89332d93f18","id":"E-ee297bcd4aba4c6b3706e637bc17a4d9ed9f0bdd6da9a58c234b866f09b9b6b0","lines":[1,8],"path":"service/policy.py","symbol":"service/policy.py"},{"hash":"2b6115276e85cbe856b68c51ca23fead8c8d03a028625527a36a480703413240","id":"E-f221d941d436d272361e5a54a8eea2b626a694d494bee9064787bd30ceef1aed","lines":[3,3],"path":"web/Board.tsx","symbol":"Board.response"},{"hash":"0b4adb1c4509c9bba8787fab930825518e064c2c8d6115ddb32902b4f44e2efa","id":"E-f3c6500eb6d9e9d249091a6b87892d7acf59be86d23c0817c72be97d64226341","lines":[2,2],"path":"web/client.ts","role":"call","symbol":"fetch"},{"hash":"66f18d1b831467178943bdd7a4971a0754772257194ebca32a97513a24607044","id":"E-f4020f1a9a9235b0963dfa5c22a9dc7f596020b3b0bfc6783d8d9b7e324dfe1b","lines":[1,1],"path":"service/events.py","symbol":"publish"},{"hash":"2af0822aba8322ce7664fcb4c03ddf2d9861b925bf5ae83eb0cfffcb6006ea50","id":"E-f540aca2cf37cd6e6e3d4d72d4729533a929b1d734728d43b61d35c4beb25a7c","lines":[3,3],"path":"service/app.py","role":"call","symbol":"FastAPI"},{"hash":"76611c64e1df42625a4e01a2ab850fce4e96c070562ad18bf9cc42d75f2043ba","id":"E-faa7d3a43c23d950f9c3d77de1752700a6ceda5c187dbae4c6c207e590055bcb","lines":[1,1],"path":"service/store.py","symbol":"tickets"},{"hash":"923c91ea082d3d6ab61af9fbdd598d1e3eb8f2dd8c94085ae9d0a89332d93f18","id":"E-faafe496e225edac64d4975b92e286bb34ac36dfd60c026fb7bb9c5d7c48c54e","lines":[4,4],"path":"service/policy.py","role":"backend","symbol":"role@10"},{"hash":"76611c64e1df42625a4e01a2ab850fce4e96c070562ad18bf9cc42d75f2043ba","id":"E-fe411de380ed0e0dcda342f08368fc4e31f281b674244b31d990dc13a90fa2f1","lines":[2,2],"path":"service/store.py","symbol":"fetch_rows"}],"exports":[{"alias":"APIRouter","evidence":["E-0541ad7688e8ca5180a99aac5977e4251f473fd32b8f21b9446c74a6087515ea"],"module":null,"name":"APIRouter","reason":"public_namespace_candidate","source":"N-74249656dc4262f300c4a1fa60de8374a83b1c0e8433d68cd2915c286210a972-1","status":"INFERRED","type_only":false},{"alias":"Board","evidence":["E-d10ab78475bab603a5b894d8a8cf9328c7c3f74c5f9b5f34f6d73dba54bcaefe"],"module":null,"name":"Board","source":"N-b9c8d615b3ff1988f8a54160e4a01704802439cad30f453e49682a7baeec2346-1","status":"EXTRACTED","type_only":false},{"alias":"Depends","evidence":["E-ec977048b086222ce0e673f9b3938a5b9cc44f5a510f812465e062797cac7fbf"],"module":null,"name":"Depends","reason":"public_namespace_candidate","source":"N-74249656dc4262f300c4a1fa60de8374a83b1c0e8433d68cd2915c286210a972-1","status":"INFERRED","type_only":false},{"alias":"FastAPI","evidence":["E-1de1717e3b11e6b8e21060bdd66a78c975cd3d68d485e5407a362da51b7e6cfe"],"module":null,"name":"FastAPI","reason":"public_namespace_candidate","source":"N-73c3b80717149e191d9e0e8629e5e9cffbc02b1f9a5c247b47514bdbd1c9bfaf-1","status":"INFERRED","type_only":false},{"alias":"app","evidence":["E-7c1a7b79628ba0dc8ed326dd141a1336c061ef34b82919a3cf733737b52f2fdf"],"module":null,"name":"app","reason":"public_namespace_candidate","source":"N-73c3b80717149e191d9e0e8629e5e9cffbc02b1f9a5c247b47514bdbd1c9bfaf-1","status":"INFERRED","type_only":false},{"alias":"consume","evidence":["E-9736a52528ec47fbf470f795aeb963769676da70c3fedd975bff62ca70ec85b1"],"module":null,"name":"consume","reason":"public_namespace_candidate","source":"N-8d66b29442fa7a50e8ab300e6124c9475a7d4444b56eda75515f184833b5a3a6-1","status":"INFERRED","type_only":false},{"alias":"emit_audit","evidence":["E-d59d7e512462791cc6fe58087af9288991808085589c0d57b09aee99a9193c46"],"module":null,"name":"emit_audit","reason":"public_namespace_candidate","source":"N-0b90db94dc7046d2af508a1cf7ddef07e925878807aa834aa4ab6ce315f443b6-1","status":"INFERRED","type_only":false},{"alias":"emit_audit","evidence":["E-e136529002881ee707f33bab210b7a7053f2b0c10048241ec1f141dd09f19b8a"],"module":null,"name":"emit_audit","reason":"public_namespace_candidate","source":"N-74249656dc4262f300c4a1fa60de8374a83b1c0e8433d68cd2915c286210a972-1","status":"INFERRED","type_only":false},{"alias":"fetch_rows","evidence":["E-c35f9a20c7787efe6ef37e06247f9a9ab6db9732559855e020e725f209bdb764"],"module":null,"name":"fetch_rows","reason":"public_namespace_candidate","source":"N-74249656dc4262f300c4a1fa60de8374a83b1c0e8433d68cd2915c286210a972-1","status":"INFERRED","type_only":false},{"alias":"fetch_rows","evidence":["E-fe411de380ed0e0dcda342f08368fc4e31f281b674244b31d990dc13a90fa2f1"],"module":null,"name":"fetch_rows","reason":"public_namespace_candidate","source":"N-315ab46beef0a08682caa9be832e405689f24008d94eda43de4ae9dfe1eb0467-1","status":"INFERRED","type_only":false},{"alias":"list_tickets","evidence":["E-4271beebe5a9b46be28ab59143e5c5bdf4cb1cf36a29e5bf34a1453c8dc098e9"],"module":null,"name":"list_tickets","reason":"public_namespace_candidate","source":"N-74249656dc4262f300c4a1fa60de8374a83b1c0e8433d68cd2915c286210a972-1","status":"INFERRED","type_only":false},{"alias":"loadTickets","evidence":["E-c5731ea51c1f80a2e22a709a9765b793c68286838f33fe88029169e179ae946f"],"module":null,"name":"loadTickets","source":"N-dcf3c2cc58452695e78e5ac6671b146966964ad93e040f76f4c519f724603761-1","status":"EXTRACTED","type_only":false},{"alias":"publish","evidence":["E-f4020f1a9a9235b0963dfa5c22a9dc7f596020b3b0bfc6783d8d9b7e324dfe1b"],"module":null,"name":"publish","reason":"public_namespace_candidate","source":"N-0b90db94dc7046d2af508a1cf7ddef07e925878807aa834aa4ab6ce315f443b6-1","status":"INFERRED","type_only":false},{"alias":"record_audit","evidence":["E-70700c94aca40207f632971da38fba77ec2e1a076cc8c1dbdc79b83926597ed4"],"module":null,"name":"record_audit","reason":"public_namespace_candidate","source":"N-8d66b29442fa7a50e8ab300e6124c9475a7d4444b56eda75515f184833b5a3a6-1","status":"INFERRED","type_only":false},{"alias":"require_user","evidence":["E-08609ba4e7b194e00b8a2f7578df8cf97ecb49b5ac5487a43e09d98771397009"],"module":null,"name":"require_user","reason":"public_namespace_candidate","source":"N-74249656dc4262f300c4a1fa60de8374a83b1c0e8433d68cd2915c286210a972-1","status":"INFERRED","type_only":false},{"alias":"router","evidence":["E-b8012d00ab87e3f1afe8f67e0d7f513c61d84aa4df11fac64cb130a0d9092546"],"module":null,"name":"router","reason":"public_namespace_candidate","source":"N-73c3b80717149e191d9e0e8629e5e9cffbc02b1f9a5c247b47514bdbd1c9bfaf-1","status":"INFERRED","type_only":false},{"alias":"router","evidence":["E-c8e3bcdcf02149cacbfe727e603ad0b11650c47eb6fa768263a39f98379ca8a7"],"module":null,"name":"router","reason":"public_namespace_candidate","source":"N-74249656dc4262f300c4a1fa60de8374a83b1c0e8433d68cd2915c286210a972-1","status":"INFERRED","type_only":false},{"alias":"tickets","evidence":["E-faa7d3a43c23d950f9c3d77de1752700a6ceda5c187dbae4c6c207e590055bcb"],"module":null,"name":"tickets","reason":"public_namespace_candidate","source":"N-315ab46beef0a08682caa9be832e405689f24008d94eda43de4ae9dfe1eb0467-1","status":"INFERRED","type_only":false},{"alias":"visible_rows","evidence":["E-a97c0ab5b7cf2d01b19d91d5668c1488d00e3fdcd40ebeb879265771587f66b1"],"module":null,"name":"visible_rows","reason":"public_namespace_candidate","source":"N-74249656dc4262f300c4a1fa60de8374a83b1c0e8433d68cd2915c286210a972-1","status":"INFERRED","type_only":false},{"alias":"visible_rows","evidence":["E-c496f1fdd5507f3241fface497aa6e09fd88cef36c695a257719e50c70dd79af"],"module":null,"name":"visible_rows","reason":"public_namespace_candidate","source":"N-bb280b1d3cc3d073cef544cd9c73b4a580ef4af36fa29f72557f615bb64cc184-1","status":"INFERRED","type_only":false}],"frontend":[{"client":"fetch","evidence":["E-cd52e280183c376e7e6056cca520519c22f51c369642777010b522c6aa7819c4"],"kind":"request","method":"GET","path":"/tickets","source":"N-5231c4833e78bfce8c3a78e67e0a8f661af26f4fffecd8c539a5d4cf09c0055d-1","status":"INFERRED","unknown":["redacted_origin","rewrite"]},{"evidence":["E-381c31395736d77b593380934887f6bd006a06603397a7b0b0890878828e94be"],"exit":"return","kind":"guard","source":"N-5231c4833e78bfce8c3a78e67e0a8f661af26f4fffecd8c539a5d4cf09c0055d-1","status":"EXTRACTED"},{"evidence":["E-a163017c10b5e9c404e2e14de03141a87f2b260f768800eff28f8402babcb7ad"],"exit":"return","kind":"guard","source":"N-1fd2511cf1b513e8a43d0bf02daf254007ffd9eee4c52d9274ba818902ffa8f9-1","status":"EXTRACTED"},{"evidence":["E-e67c4fd945a41717c7af9961ea6d23a9e3ff93d3be9f2485caa03022df84d015"],"kind":"component","source":"N-1fd2511cf1b513e8a43d0bf02daf254007ffd9eee4c52d9274ba818902ffa8f9-1","status":"INFERRED"}],"imports":[{"alias":"APIRouter","evidence":["E-0541ad7688e8ca5180a99aac5977e4251f473fd32b8f21b9446c74a6087515ea"],"module":"fastapi","name":"APIRouter","source":"N-74249656dc4262f300c4a1fa60de8374a83b1c0e8433d68cd2915c286210a972-1","status":"EXTRACTED","type_only":false,"unresolved_reason":"external_or_missing"},{"alias":"Depends","evidence":["E-ec977048b086222ce0e673f9b3938a5b9cc44f5a510f812465e062797cac7fbf"],"module":"fastapi","name":"Depends","source":"N-74249656dc4262f300c4a1fa60de8374a83b1c0e8433d68cd2915c286210a972-1","status":"EXTRACTED","type_only":false,"unresolved_reason":"external_or_missing"},{"alias":"FastAPI","evidence":["E-1de1717e3b11e6b8e21060bdd66a78c975cd3d68d485e5407a362da51b7e6cfe"],"module":"fastapi","name":"FastAPI","source":"N-73c3b80717149e191d9e0e8629e5e9cffbc02b1f9a5c247b47514bdbd1c9bfaf-1","status":"EXTRACTED","type_only":false,"unresolved_reason":"external_or_missing"},{"alias":"consume","evidence":["E-9736a52528ec47fbf470f795aeb963769676da70c3fedd975bff62ca70ec85b1"],"module":"broker","name":"consume","source":"N-8d66b29442fa7a50e8ab300e6124c9475a7d4444b56eda75515f184833b5a3a6-1","status":"EXTRACTED","type_only":false,"unresolved_reason":"external_or_missing"},{"alias":"emit_audit","evidence":["E-e136529002881ee707f33bab210b7a7053f2b0c10048241ec1f141dd09f19b8a"],"module":".events","module_id":"N-0b90db94dc7046d2af508a1cf7ddef07e925878807aa834aa4ab6ce315f443b6-1","name":"emit_audit","source":"N-74249656dc4262f300c4a1fa60de8374a83b1c0e8433d68cd2915c286210a972-1","status":"EXTRACTED","target":"N-ccaf64f24c608033718e2c9b058357da00ee5d6646e41c20b459a282fa34a36a-1","type_only":false},{"alias":"fetch_rows","evidence":["E-c35f9a20c7787efe6ef37e06247f9a9ab6db9732559855e020e725f209bdb764"],"module":".store","module_id":"N-315ab46beef0a08682caa9be832e405689f24008d94eda43de4ae9dfe1eb0467-1","name":"fetch_rows","source":"N-74249656dc4262f300c4a1fa60de8374a83b1c0e8433d68cd2915c286210a972-1","status":"EXTRACTED","target":"N-c649230785a9f30630b3a0ddbae82d458c1f0d32f9c5ca84ee9534f1009348bb-1","type_only":false},{"alias":"loadTickets","evidence":["E-3d314c79f3abcb5be8e3319799e76594b42935ea05c2fe67884694c88ef75b8f"],"module":"./client","module_id":"N-dcf3c2cc58452695e78e5ac6671b146966964ad93e040f76f4c519f724603761-1","name":"loadTickets","source":"N-b9c8d615b3ff1988f8a54160e4a01704802439cad30f453e49682a7baeec2346-1","status":"EXTRACTED","target":"N-5231c4833e78bfce8c3a78e67e0a8f661af26f4fffecd8c539a5d4cf09c0055d-1","type_only":false},{"alias":"publish","evidence":["E-f4020f1a9a9235b0963dfa5c22a9dc7f596020b3b0bfc6783d8d9b7e324dfe1b"],"module":"broker","name":"publish","source":"N-0b90db94dc7046d2af508a1cf7ddef07e925878807aa834aa4ab6ce315f443b6-1","status":"EXTRACTED","type_only":false,"unresolved_reason":"external_or_missing"},{"alias":"require_user","evidence":["E-08609ba4e7b194e00b8a2f7578df8cf97ecb49b5ac5487a43e09d98771397009"],"module":"auth","name":"require_user","source":"N-74249656dc4262f300c4a1fa60de8374a83b1c0e8433d68cd2915c286210a972-1","status":"EXTRACTED","type_only":false,"unresolved_reason":"external_or_missing"},{"alias":"router","evidence":["E-b8012d00ab87e3f1afe8f67e0d7f513c61d84aa4df11fac64cb130a0d9092546"],"module":".routes","module_id":"N-74249656dc4262f300c4a1fa60de8374a83b1c0e8433d68cd2915c286210a972-1","name":"router","source":"N-73c3b80717149e191d9e0e8629e5e9cffbc02b1f9a5c247b47514bdbd1c9bfaf-1","status":"EXTRACTED","target":"N-1082cef1f60e1349ad3e89f357c2b25382f524e0f0e375ac0cb40ab952bec5bc-1","type_only":false},{"alias":"visible_rows","evidence":["E-a97c0ab5b7cf2d01b19d91d5668c1488d00e3fdcd40ebeb879265771587f66b1"],"module":".policy","module_id":"N-bb280b1d3cc3d073cef544cd9c73b4a580ef4af36fa29f72557f615bb64cc184-1","name":"visible_rows","source":"N-74249656dc4262f300c4a1fa60de8374a83b1c0e8433d68cd2915c286210a972-1","status":"EXTRACTED","target":"N-3b1522bfe531c1de887e307db4ba73bcd559b6e7e616b7bb9598a121cbb0bf63-1","type_only":false}],"nodes":[{"evidence":["E-60ad3219331d1f665ae546883120b75815ca2c9e24503d0704a1d1d17d6d2646"],"id":"N-0b90db94dc7046d2af508a1cf7ddef07e925878807aa834aa4ab6ce315f443b6-1","kind":"module","module":"service/events.py","name":"service/events.py"},{"evidence":["E-c8e3bcdcf02149cacbfe727e603ad0b11650c47eb6fa768263a39f98379ca8a7"],"id":"N-1082cef1f60e1349ad3e89f357c2b25382f524e0f0e375ac0cb40ab952bec5bc-1","kind":"variable","module":"service/routes.py","name":"router"},{"evidence":["E-d10ab78475bab603a5b894d8a8cf9328c7c3f74c5f9b5f34f6d73dba54bcaefe"],"id":"N-1fd2511cf1b513e8a43d0bf02daf254007ffd9eee4c52d9274ba818902ffa8f9-1","kind":"function","module":"web/Board.tsx","name":"Board"},{"evidence":["E-7c1a7b79628ba0dc8ed326dd141a1336c061ef34b82919a3cf733737b52f2fdf"],"id":"N-21c1ceb386cae869c61cfd4f8e2d244fe8ac1494d6e8fcdd4f0e7a6fb8182fa3-1","kind":"variable","module":"service/app.py","name":"app"},{"evidence":["E-5ab7abf1e62cda8188f63c8699014db0e257c00aeb82ea5d90fdd0c74e7ca713"],"id":"N-315ab46beef0a08682caa9be832e405689f24008d94eda43de4ae9dfe1eb0467-1","kind":"module","module":"service/store.py","name":"service/store.py"},{"evidence":["E-c496f1fdd5507f3241fface497aa6e09fd88cef36c695a257719e50c70dd79af"],"id":"N-3b1522bfe531c1de887e307db4ba73bcd559b6e7e616b7bb9598a121cbb0bf63-1","kind":"function","module":"service/policy.py","name":"visible_rows"},{"evidence":["E-c5731ea51c1f80a2e22a709a9765b793c68286838f33fe88029169e179ae946f"],"id":"N-5231c4833e78bfce8c3a78e67e0a8f661af26f4fffecd8c539a5d4cf09c0055d-1","kind":"function","module":"web/client.ts","name":"loadTickets"},{"evidence":["E-94eefc8a0396d7c70885cdff9d04c90bb4f2540f06c9842b2b9bc8f3779f3387"],"id":"N-5f397abc58bad0bbe5ddef8bbe32161f925ed565283a9dae0dc5d26ab9362f54-1","kind":"variable","module":"service/policy.py","name":"visible_rows.visible"},{"evidence":["E-478e3e5f15ef2a3c20835627e1e72a1074433b3573009f048c86fb264a1f8569"],"id":"N-5f397abc58bad0bbe5ddef8bbe32161f925ed565283a9dae0dc5d26ab9362f54-2","kind":"variable","module":"service/policy.py","name":"visible_rows.visible"},{"evidence":["E-c7f18aebf14ea38a9f3420d0f3c01c16710fa144ee0f072ea549cebbd1632887"],"id":"N-5f397abc58bad0bbe5ddef8bbe32161f925ed565283a9dae0dc5d26ab9362f54-3","kind":"variable","module":"service/policy.py","name":"visible_rows.visible"},{"evidence":["E-ed8d46657a0769d473d58c3b24c43eddff72c3557c919260a9cd15ba971089e0"],"id":"N-6c9ed22daec4b5a3ff47df575339db3e678ac099944a3cf8150c9c0c1251ad66-1","kind":"variable","module":"service/routes.py","name":"list_tickets.visible"},{"evidence":["E-59065b564798eb37bc00feb0c76ba91fc00ffed705129cee2783ccd92b31cfd7"],"id":"N-73c3b80717149e191d9e0e8629e5e9cffbc02b1f9a5c247b47514bdbd1c9bfaf-1","kind":"module","module":"service/app.py","name":"service/app.py"},{"evidence":["E-0c10fbd9b2d0cbe59055f7af62db58ff9c0299385da8a5e7bd39ea5d88f4ef4a"],"id":"N-74249656dc4262f300c4a1fa60de8374a83b1c0e8433d68cd2915c286210a972-1","kind":"module","module":"service/routes.py","name":"service/routes.py"},{"evidence":["E-4271beebe5a9b46be28ab59143e5c5bdf4cb1cf36a29e5bf34a1453c8dc098e9"],"id":"N-7bc30b9cb8147c4b214e542704158182464546f2e4376665b6717e0119a1d546-1","kind":"function","module":"service/routes.py","name":"list_tickets"},{"evidence":["E-faa7d3a43c23d950f9c3d77de1752700a6ceda5c187dbae4c6c207e590055bcb"],"id":"N-8923fedeb99583c9b471a60b7f98efc97e3a6602b6d3fe421d79e220923c02a3-1","kind":"variable","module":"service/store.py","name":"tickets"},{"evidence":["E-7d8dbb797cd07a34b74d65ba8fc875a9f1765bfa24529b8ae63e0b7eb4f84f95"],"id":"N-8d66b29442fa7a50e8ab300e6124c9475a7d4444b56eda75515f184833b5a3a6-1","kind":"module","module":"worker/audit.py","name":"worker/audit.py"},{"evidence":["E-4ef7e5cdc85514ea2f0d1e8547c8ca5c3a37fbe000d7fe68b80d7d7032ff7252"],"id":"N-a0e886267f1eccb56369ef46e55797a6d9d89d29f587246fa6ade09f8fcaf005-1","kind":"variable","module":"web/client.ts","name":"loadTickets.response"},{"evidence":["E-70700c94aca40207f632971da38fba77ec2e1a076cc8c1dbdc79b83926597ed4"],"id":"N-a23d69e81dde692d7d95f4e9e79ca072f33ea2b26de29f61381acf9ee987d51d-1","kind":"function","module":"worker/audit.py","name":"record_audit"},{"evidence":["E-517ab684af29aaf6d5ab0a1fed93454bfa748b300e110b8ed8267e94c9b9e9b8"],"id":"N-b9c8d615b3ff1988f8a54160e4a01704802439cad30f453e49682a7baeec2346-1","kind":"module","module":"web/Board.tsx","name":"web/Board.tsx"},{"evidence":["E-ee297bcd4aba4c6b3706e637bc17a4d9ed9f0bdd6da9a58c234b866f09b9b6b0"],"id":"N-bb280b1d3cc3d073cef544cd9c73b4a580ef4af36fa29f72557f615bb64cc184-1","kind":"module","module":"service/policy.py","name":"service/policy.py"},{"evidence":["E-fe411de380ed0e0dcda342f08368fc4e31f281b674244b31d990dc13a90fa2f1"],"id":"N-c649230785a9f30630b3a0ddbae82d458c1f0d32f9c5ca84ee9534f1009348bb-1","kind":"function","module":"service/store.py","name":"fetch_rows"},{"evidence":["E-d59d7e512462791cc6fe58087af9288991808085589c0d57b09aee99a9193c46"],"id":"N-ccaf64f24c608033718e2c9b058357da00ee5d6646e41c20b459a282fa34a36a-1","kind":"function","module":"service/events.py","name":"emit_audit"},{"evidence":["E-d6a9bd47d38e5a34700b572f91b8de77fb34fb73e3e4b9738a2452cdadf37cc8"],"id":"N-dcf3c2cc58452695e78e5ac6671b146966964ad93e040f76f4c519f724603761-1","kind":"module","module":"web/client.ts","name":"web/client.ts"},{"evidence":["E-5ec98e50922a1eb8814bb6d8aa673eff6df20902375985fbadb201e6f29fb49d"],"id":"N-e386dd451db12e28c85974361e469aa922c90d563c5c1c946a47d161a368affe-1","kind":"variable","module":"service/routes.py","name":"list_tickets.rows"},{"evidence":["E-f221d941d436d272361e5a54a8eea2b626a694d494bee9064787bd30ceef1aed"],"id":"N-f78a2f0bd937941790c02ea5a18da071a978a0b95e47b52015f61d4a1b40c7d6-1","kind":"variable","module":"web/Board.tsx","name":"Board.response"}],"unresolved":[{"evidence":["E-0541ad7688e8ca5180a99aac5977e4251f473fd32b8f21b9446c74a6087515ea","E-ce5acc19eb32cbfd8201dc5c830f2fc295958befa38b4dc3a2638719d0ba4f70"],"kind":"calls","reason":"unresolved_call","source":"N-74249656dc4262f300c4a1fa60de8374a83b1c0e8433d68cd2915c286210a972-1","status":"UNKNOWN"},{"evidence":["E-0541ad7688e8ca5180a99aac5977e4251f473fd32b8f21b9446c74a6087515ea"],"kind":"imports","reason":"external_or_missing","source":"N-74249656dc4262f300c4a1fa60de8374a83b1c0e8433d68cd2915c286210a972-1","status":"UNKNOWN"},{"evidence":["E-08609ba4e7b194e00b8a2f7578df8cf97ecb49b5ac5487a43e09d98771397009"],"kind":"imports","reason":"external_or_missing","source":"N-74249656dc4262f300c4a1fa60de8374a83b1c0e8433d68cd2915c286210a972-1","status":"UNKNOWN"},{"evidence":["E-1de1717e3b11e6b8e21060bdd66a78c975cd3d68d485e5407a362da51b7e6cfe","E-f540aca2cf37cd6e6e3d4d72d4729533a929b1d734728d43b61d35c4beb25a7c"],"kind":"calls","reason":"unresolved_call","source":"N-73c3b80717149e191d9e0e8629e5e9cffbc02b1f9a5c247b47514bdbd1c9bfaf-1","status":"UNKNOWN"},{"evidence":["E-1de1717e3b11e6b8e21060bdd66a78c975cd3d68d485e5407a362da51b7e6cfe"],"kind":"imports","reason":"external_or_missing","source":"N-73c3b80717149e191d9e0e8629e5e9cffbc02b1f9a5c247b47514bdbd1c9bfaf-1","status":"UNKNOWN"},{"evidence":["E-1e8fe41c53230aa529f5fe5e15d9d76db1ed6cc69a3c1a1e3882a723996be0b7"],"kind":"calls","reason":"dynamic_call","source":"N-5231c4833e78bfce8c3a78e67e0a8f661af26f4fffecd8c539a5d4cf09c0055d-1","status":"UNKNOWN"},{"evidence":["E-6d904cc41be5479cb30a5075f8ac3158345d90a2b2320aa5c6b6328a4cd364cd"],"kind":"calls","reason":"shadowed_call","source":"N-73c3b80717149e191d9e0e8629e5e9cffbc02b1f9a5c247b47514bdbd1c9bfaf-1","status":"UNKNOWN"},{"evidence":["E-9736a52528ec47fbf470f795aeb963769676da70c3fedd975bff62ca70ec85b1"],"kind":"imports","reason":"external_or_missing","source":"N-8d66b29442fa7a50e8ab300e6124c9475a7d4444b56eda75515f184833b5a3a6-1","status":"UNKNOWN"},{"evidence":["E-d427074b7a06e49f1e9caf31399e092707b32620e45ba3c6e449ca72335e3927"],"kind":"calls","reason":"dynamic_call","source":"N-1fd2511cf1b513e8a43d0bf02daf254007ffd9eee4c52d9274ba818902ffa8f9-1","status":"UNKNOWN"},{"evidence":["E-e213c23b9546caa495d4a1474633d96f81dfff8df6a267a1f1289ffb65ab894b","E-f4020f1a9a9235b0963dfa5c22a9dc7f596020b3b0bfc6783d8d9b7e324dfe1b"],"kind":"calls","reason":"unresolved_call","source":"N-ccaf64f24c608033718e2c9b058357da00ee5d6646e41c20b459a282fa34a36a-1","status":"UNKNOWN"},{"evidence":["E-ec977048b086222ce0e673f9b3938a5b9cc44f5a510f812465e062797cac7fbf"],"kind":"imports","reason":"external_or_missing","source":"N-74249656dc4262f300c4a1fa60de8374a83b1c0e8433d68cd2915c286210a972-1","status":"UNKNOWN"},{"evidence":["E-f3c6500eb6d9e9d249091a6b87892d7acf59be86d23c0817c72be97d64226341"],"kind":"calls","reason":"unresolved_call","source":"N-5231c4833e78bfce8c3a78e67e0a8f661af26f4fffecd8c539a5d4cf09c0055d-1","status":"UNKNOWN"},{"evidence":["E-f4020f1a9a9235b0963dfa5c22a9dc7f596020b3b0bfc6783d8d9b7e324dfe1b"],"kind":"imports","reason":"external_or_missing","source":"N-0b90db94dc7046d2af508a1cf7ddef07e925878807aa834aa4ab6ce315f443b6-1","status":"UNKNOWN"}]}}</script>
+<script>"use strict";
+const $ = id => document.getElementById(id);
+const bundle = JSON.parse($("snapshot").textContent);
+const icons = {
+  search:"M20 20l-4.7-4.7 M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0",
+  list:"M8 5h13M8 12h13M8 19h13M3 5h.5M3 12h.5M3 19h.5",
+  map:"M9 4H3v6h6zM21 4h-6v6h6zM15 16H9v5h6zM6 10v3h12v-3M12 13v3",
+  keyboard:"M2 5h20v14H2zM6 9h.2M10 9h.2M14 9h.2M18 9h.2M6 12h.2M10 12h.2M14 12h.2M18 12h.2M8 15h8",
+  inspect:"M3 3h18v18H3zM14 3v18M6 8h5M6 12h4",
+  minus:"M5 12h14", plus:"M5 12h14M12 5v14",
+  fit:"M4 9V4h5m6 0h5v5m0 6v5h-5M9 20H4v-5",
+  Backend:"M3 4h18v6H3zM3 14h18v6H3zM7 7h.2M7 17h.2",
+  Frontend:"M2 4h20v14H2zM8 21h8M12 18v3M2 9h20M6 6.5h.1",
+  Worker:"M13 2L4 14h7l-1 8 10-13h-8z",
+  Data:"M4 6c0-5 16-5 16 0s-16 5-16 0v12c0 5 16 5 16 0V6M4 12c0 5 16 5 16 0",
+  Other:"M5 2h9l5 5v15H5zM14 2v6h5M8 13h8M8 17h6"
+};
+function el(tag, text, cls) {
+  const node = document.createElement(tag);
+  if (text !== undefined) node.textContent = text;
+  if (cls) node.className = cls;
+  return node;
+}
+function svg(tag, attrs) {
+  const n = document.createElementNS("http://www.w3.org/2000/svg", tag);
+  for (const [k,v] of Object.entries(attrs)) n.setAttribute(k, v);
+  return n;
+}
+function icon(name) {
+  const i = svg("svg", {viewBox:"0 0 24 24", "aria-hidden":"true"});
+  i.append(svg("path", {d:icons[name]}));
+  return i;
+}
+document.querySelectorAll("[data-icon]").forEach(n => n.append(icon(n.dataset.icon)));
+
+function layer(path) {
+  for (const part of path.toLowerCase().split("/").slice(0,-1).reverse()) {
+    if (/^(web|client|frontend|ui|components|pages|views)$/.test(part)) return "Frontend";
+    if (/^(db|database|models|data|storage|migrations)$/.test(part)) return "Data";
+    if (/^(workers?|jobs?|queue|tasks)$/.test(part)) return "Worker";
+    if (/^(backend|api|services?|server|routes|controllers)$/.test(part)) return "Backend";
+  }
+  return "Other";
+}
+function model(doc) {
+  const graph = doc.graph;
+  const symbols = new Map(graph.nodes.map(n => [n.id, n]));
+  const proofs = new Map(graph.evidence.map(p => [p.id, p]));
+  const files = new Map();
+  for (const n of graph.nodes) {
+    if (n.kind !== "module") continue;
+    const path = n.module, name = path.split("/").pop();
+    files.set(path, {path, name, dir:path.slice(0, -name.length) || ".", layer:layer(path),
+      node:n, defs:[], out:new Map(), incoming:new Map(), unknown:[], local:[]});
+  }
+  const owner = id => files.get(symbols.get(id).module);
+  for (const n of graph.nodes) if (n.kind !== "module") files.get(n.module).defs.push(n);
+  for (const edge of graph.edges) {
+    if (edge.kind === "declares") continue;
+    const a = owner(edge.source), b = owner(edge.target);
+    if (a === b) { a.local.push(edge); continue; }
+    if (!a.out.has(b)) { a.out.set(b, []); b.incoming.set(a, a.out.get(b)); }
+    a.out.get(b).push(edge);
+  }
+  for (const u of graph.unresolved) owner(u.source).unknown.push(u);
+  const all = [...files.values()].sort((a,b)=> a.path.localeCompare(b.path));
+  for (const f of all) f.index = [f.path,...f.defs.map(d=>d.name)].join("\n").toLowerCase();
+  return {doc, symbols, proofs, files, all};
+}
+
+// A union is for layout and visual overlays only. Never resolve evidence against it.
+function overlay(models) {
+  const files = new Map();
+  for (const {all} of models) for (const f of all) {
+    if (!files.has(f.path)) {
+      files.set(f.path, {path:f.path, name:f.name, dir:f.dir, layer:f.layer, index:"",
+        out:new Map(), incoming:new Map()});
+    }
+    files.get(f.path).index += "\n" + f.index;
+  }
+  for (const {all} of models) for (const f of all) for (const [target, edges] of f.out) {
+    const a = files.get(f.path), b = files.get(target.path);
+    a.out.set(b,edges);
+    b.incoming.set(a,edges);
+  }
+  return {files,all:[...files.values()].sort((a,b)=>a.path.localeCompare(b.path))};
+}
+
+const models = (bundle.versions || [bundle]).map(model);
+const delta = bundle.delta;
+const union = delta ? overlay(models) : null;
+let order = models.slice(), comparing = delta?.compatibility === "full";
+let active = order[0], all = [], currentFiles;
+const linkChanges = new Map((delta?.links || []).map(([a,b,k])=>[JSON.stringify([a,b]),k]));
+const labels = {added:"+ Added",removed:"− Removed",modified:"~ Changed"};
+const colors = {added:"#108164",removed:"#bc394e",modified:"#ae6115"};
+function directed(kind) {
+  if (order[0] === models[0]) return kind;
+  return kind === "added" ? "removed" : kind === "removed" ? "added" : kind;
+}
+function change(path) {
+  return comparing && Object.hasOwn(delta.modules,path) ? directed(delta.modules[path]) : null;
+}
+function statusMark(kind) {
+  return el("span",labels[kind],"change "+kind);
+}
+function openFiles() {
+  const body = $("fileRows");
+  body.replaceChildren();
+  $("fileTitle").textContent = "File changes · " + direction();
+  if (!delta.files.length) body.append(el("p","No changes in comparable files."));
+  for (const item of delta.files) {
+    const row = el("div",undefined,"fileRow");
+    const [before,after] = order[0] === models[0] ? [item.before,item.after] : [item.after,item.before];
+    const renamed = item.kind === "renamed";
+    row.append(renamed ? el("strong","Inferred rename") : statusMark(directed(item.kind)));
+    const text = renamed ? before.path+" → "+after.path : item.key;
+    row.append(el("code",text));
+    body.append(row);
+  }
+  $("fileNote").textContent = delta.compatibility==="limited" ?
+    "Limited comparison · "+delta.reasons.join(", ") : "File changes and graph changes are counted separately. Facts with only evidence updates · "+delta.evidence_changes;
+  $("filesDialog").showModal();
+}
+const direction = () => order.map(m=>m.doc.snapshot).join(" → ");
+function versionControls() {
+  const title = comparing ? direction() : active.doc.snapshot;
+  $("version").textContent = title;
+  $("proofVersion").textContent = active.doc.snapshot;
+  $("branch").textContent = comparing && order[0].doc.lane!==order[1].doc.lane ?
+    order.map(m=>m.doc.lane).join(" → ") : active.doc.lane;
+  $("meta").textContent = models.map(({doc})=>doc.snapshot+" · "+doc.lane+" · Graph SHA-256 "+doc.graph_hash).join("\n");
+  document.title = title + " · Dependency map · Read Codebase";
+  if (!delta) return;
+  $("timeline").hidden = false;
+  $("legend").hidden = delta.compatibility !== "full";
+  $("swap").title = "Reverse comparison " + direction();
+  order.forEach(({doc},i)=>{
+    const b = $("side"+i);
+    b.textContent=doc.snapshot;
+    b.title=doc.lane+" · "+doc.snapshot;
+    b.setAttribute("aria-pressed",!comparing && active===order[i]);
+    b.onclick=()=>switchVersion(order[i],false);
+  });
+  $("compare").setAttribute("aria-pressed",comparing);
+  $("compare").disabled=delta.compatibility!=="full";
+  $("compare").onclick=()=>switchVersion(order[1],true);
+  $("swap").onclick=()=>{
+    order.reverse();
+    switchVersion(comparing?order[1]:active,comparing);
+  };
+  $("fileChanges").textContent=delta.files.length+(delta.files.length===1?" file change":" file changes");
+  $("fileChanges").onclick=openFiles;
+  $("closeFiles").onclick=()=>$("filesDialog").close();
+  $("limited").hidden=delta.compatibility==="full";
+  if (!$("limited").hidden) {
+    $("limited").textContent="Structural comparison unavailable · "+delta.reasons.join(", ")+". Inspect each snapshot separately.";
+  }
+  if (comparing) {
+    const counts={added:0,removed:0,modified:0};
+    for(const k of Object.values(delta.modules)) counts[directed(k)]++;
+    $("legend").replaceChildren();
+    for(const kind of Object.keys(counts)) {
+      const badge=statusMark(kind);
+      badge.append(" "+counts[kind]);
+      $("legend").append(badge);
+    }
+    $("legend").append(el("span","→ Inferred"),el("span","? Unresolved"));
+  } else {
+    $("legend").replaceChildren(el("span","Snapshot "+active.doc.snapshot),el("span","→ Inferred"),el("span","? Unresolved"));
+  }
+}
+function switchVersion(next, compare) {
+  const previous = selected?.path;
+  comparing = compare;
+  active = next;
+  const display = comparing ? union : active;
+  all = display.all;
+  currentFiles = display.files;
+  selected = currentFiles.get(previous);
+  versionControls();
+  buildChips();
+  refresh(active);
+}
+
+const degree = f => f.out.size + f.incoming.size;
+const small = matchMedia("(max-width:760px)");
+let selected, currentLayer = "All", listMode = small.matches, shown = [], visible = [];
+let proofSide, focused = false, overview = false, page = 0;
+function tile(f) {
+  const i = el("i", undefined, "tile");
+  i.append(icon(f.layer));
+  return i;
+}
+function identify(f, full=false) {
+  const n = el("span", undefined, "name");
+  n.append(el("b", f.name), el("small", full ? f.path : f.dir));
+  return n;
+}
+function reference(p,doc) {
+  const ref = el("div", undefined, "proof");
+  const [a,b] = p.lines;
+  const title = p.path + " · L" + a + (b !== a ? "–" + b : "");
+  ref.append(el("strong", (delta ? doc.snapshot+" · " : "")+title));
+  if (p.symbol !== p.path) ref.append(p.symbol);
+  if (p.role === "call") ref.append(" (call site)");
+  ref.title = doc.snapshot + " · SHA-256 " + p.hash;
+  return ref;
+}
+function groupTitle(title, count) {
+  const heading = el("h3", title);
+  heading.append(el("span", count));
+  $("inspector").append(heading);
+}
+function disclosure(model, name, summary, items, target) {
+  const {doc, symbols, proofs} = model;
+  const box = el("details"), head = el("summary", name);
+  head.append(el("small", summary));
+  box.append(head);
+  box.addEventListener("toggle", () => {
+    if (!box.open || box.childElementCount > 1) return;
+    if (target) {
+      const go = el("button", "Inspect " + target.name);
+      go.onclick = () => {
+        selected = currentFiles.get(target.path);
+        if (!shown.includes(selected)) resetFilters();
+        refresh(model);
+        focusSelection();
+      };
+      box.append(go);
+    }
+    for (const item of items) {
+      if (item.target) {
+        const label = item.kind + " · " + symbols.get(item.source).name + " → " + symbols.get(item.target).name;
+        box.append(el("p", label + " · " + item.status));
+      }
+      for (const key of item.evidence) box.append(reference(proofs.get(key),doc));
+    }
+  });
+  $("inspector").append(box);
+  return box;
+}
+function inspect(display, preferred = active) {
+  const panel = $("inspector");
+  panel.replaceChildren();
+  $("proofVersion").textContent=active.doc.snapshot;
+  if (!display) { panel.append(el("p","Select a module to inspect its saved evidence.")); return; }
+  const source = preferred.files.has(display.path) ? preferred : order.find(m=>m.files.has(display.path));
+  proofSide = source;
+  const {doc, proofs, symbols}=source, f=source.files.get(display.path);
+  $("proofVersion").textContent=doc.snapshot;
+  const identity = el("div", undefined, "identity " + f.layer.toLowerCase());
+  identity.append(tile(f), identify(f, true));
+  const line = el("div", undefined, "line");
+  line.append(el("span", f.layer, "badge " + f.layer.toLowerCase()), "Estimated layer");
+  if (change(f.path)) line.append(statusMark(change(f.path)));
+  panel.append(identity,line);
+  if (comparing) {
+    const picker=el("div",undefined,"switch proofPicker");
+    picker.setAttribute("role","group");
+    picker.setAttribute("aria-label","Evidence snapshot");
+    for(const m of order) {
+      const exists=m.files.has(f.path);
+      const b=el("button",m.doc.snapshot+(exists?"":" · absent"));
+      b.disabled=!exists;
+      b.setAttribute("aria-pressed",m===source);
+      b.onclick=()=>{
+        inspect(display,m);
+        panel.querySelector('[aria-pressed="true"]').focus({preventScroll:true});
+      };
+      picker.append(b);
+    }
+    panel.append(picker);
+  }
+  panel.append(reference(proofs.get(f.node.evidence[0]),doc));
+  for (const [title, pairs] of [["Depends on", f.out], ["Used by", f.incoming]]) {
+    if (!pairs.size) continue;
+    groupTitle(title, pairs.size);
+    for (const [to, edges] of [...pairs].sort(([a],[b])=>a.path.localeCompare(b.path))) {
+      const kinds = [...new Set(edges.map(e=>e.kind))].sort().join(", ");
+      const kind = comparing && linkChange(title==="Depends on"?f:to, title==="Depends on"?to:f);
+      disclosure(source, to.path, (kind?labels[kind]+" · ":"")+"Inferred · " + kinds, edges, to);
+    }
+  }
+  for (const [title, entries] of [["Symbols",f.defs],["Within file",f.local],["Unresolved",f.unknown]]) {
+    if (!entries.length) continue;
+    groupTitle(title, entries.length);
+    for (const item of entries) {
+      const name = item.name || (item.target ? symbols.get(item.target).name : item.reason);
+      const box = disclosure(source, name, item.kind + " · " + (item.status || "EXTRACTED"), [item]);
+      if (item.name && query() && item.name.toLowerCase().includes(query())) box.open = true;
+    }
+  }
+  panel.append(el("p","Static evidence from " + doc.snapshot + ". Locations refer to the saved version. Filters only affect the map and list."));
+  if (!doc.profile.parser.calls) panel.append(el("p","This version predates call extraction."));
+  if (!doc.profile.resolver || typeof doc.profile.resolver !== "object") panel.append(el("p","Local import resolution unavailable."));
+  panel.scrollTop = 0;
+}
+function focusSelection() {
+  const target = document.querySelector('[data-module][aria-pressed="true"]');
+  if (target) target.focus();
+}
+function selectFile(f) {
+  const keyboard = document.activeElement?.matches("[data-module]:focus-visible");
+  selected = f;
+  if (focused && !listMode) {
+    refresh();
+    if (keyboard) focusSelection();
+  } else {
+    updateSelection(f);
+  }
+  if (small.matches) {
+    const panel = document.querySelector("aside");
+    panel.focus({preventScroll:true});
+    panel.scrollIntoView({block:"start"});
+  }
+}
+function updateSelection(f) {
+  for (const n of document.querySelectorAll("[data-module]")) n.setAttribute("aria-pressed",n.dataset.module === f.path);
+  inspect(f, matchingSide(f, proofSide || active));
+  if (!listMode) drawLinks();
+}
+function moduleButton(f, cls) {
+  const b = el("button", undefined, cls + " " + f.layer.toLowerCase());
+  b.dataset.module = f.path;
+  b.setAttribute("aria-label",f.path + ", " + f.layer + ", " + degree(f) + " connections");
+  b.setAttribute("aria-pressed", f === selected);
+  b.title = f.path + " · " + f.layer;
+  b.append(tile(f), identify(f,cls === "row"));
+  const kind = change(f.path);
+  if (kind) {
+    b.dataset.change = kind;
+    b.append(statusMark(kind));
+    b.setAttribute("aria-label",b.getAttribute("aria-label")+", "+labels[kind]);
+  }
+  if (delta) {
+    const count = (comparing ? order : [active]).map(m=>m.files.get(f.path)?.unknown.length ?? 0);
+    if (count.some(Boolean)) {
+      const note = "Unresolved · "+count.join(" → ");
+      b.title += " · "+note;
+      const flag = el("span","?","unknown");
+      flag.title=note;
+      b.append(flag);
+      b.setAttribute("aria-label",b.getAttribute("aria-label")+", "+note);
+    }
+  }
+  b.onclick = () => selectFile(f);
+  return b;
+}
+
+// Place connected components in bands. Break cyclic ties without changing arrow direction.
+const W=196, H=72, DX=278, DY=106, MAX=80;
+let bounds, x, y, scale;
+const PER_SIDE = 3;
+function neighborhood() {
+  // Show a complete page of incoming and outgoing links. Use a single slot for reciprocal pairs.
+  const left = shown.filter(n=>selected.incoming.has(n) && !selected.out.has(n));
+  const right = shown.filter(n=>selected.out.has(n));
+  const pages = Math.max(1,Math.ceil(Math.max(left.length,right.length)/PER_SIDE));
+  page = Math.min(page,pages-1);
+  const slice = a=>a.slice(page*PER_SIDE,(page+1)*PER_SIDE);
+  const cols = [slice(left),[selected],slice(right)].filter(c=>c.length);
+  const rows = Math.max(...cols.map(c=>c.length));
+  cols.forEach((col,i)=>col.forEach((n,j)=>{
+    n.x=i*DX;
+    n.y=(j+(rows-col.length)/2)*DY;
+  }));
+  visible=cols.flat();
+  bounds={w:(cols.length-1)*DX+W,h:(rows-1)*DY+H};
+  const count=left.length+right.length;
+  $("range").textContent=count ? "Direct neighbors · "+count+" total · Page "+(page+1)+" of "+pages :
+    "No matching neighbors · Select another file in List";
+  $("previous").disabled=page===0;
+  $("next").disabled=page+1===pages;
+}
+function prepareGraph() {
+  visible = shown.slice(0, MAX);
+  if (selected && !visible.includes(selected)) visible[MAX-1]=selected;
+  const subset = new Set(visible);
+  let links=0;
+  for (const f of visible) for (const n of f.out.keys()) if (subset.has(n)) links++;
+  const dense=shown.length>16 || links>Math.max(10,visible.length*2);
+  if (!dense) overview=false;
+  focused=dense && !overview;
+  $("density").hidden=!dense;
+  $("densityMode").textContent=focused?"Show overview":"Focus neighbors";
+  $("previous").hidden=$("next").hidden=!focused;
+  if (focused) neighborhood();
+  else {
+    $("range").textContent="Overview · "+links+" visible links";
+    layout();
+  }
+  $("count").textContent=visible.length<shown.length ?
+    "Showing "+visible.length+" of "+shown.length+" · Use List for all" : shown.length+" of "+all.length+" modules";
+}
+function layout() {
+  // Use one coordinate system for both endpoints, even when a module disappears.
+  const stable = delta && union.all.length<=MAX && !query() && currentLayer==="All";
+  const remaining = new Set(stable ? union.all : visible);
+  let width=0, top=0;
+  while (remaining.size) {
+    const [seed] = remaining, component = [seed];
+    remaining.delete(seed);
+    for (const f of component) {
+      for (const n of [...f.out.keys(),...f.incoming.keys()]) if (remaining.delete(n)) component.push(n);
+    }
+    const columns = [], pending = new Set(component);
+    while (pending.size) {
+      let col = [...pending].filter(f=> ![...f.incoming.keys()].some(n=>pending.has(n)));
+      if (!col.length) col = [[...pending][0]];
+      for (const f of col) pending.delete(f);
+      columns.push(col.sort((a,b)=>a.path.localeCompare(b.path)));
+    }
+    const rows = Math.max(...columns.map(c=>c.length));
+    columns.forEach((col,c)=>col.forEach((f,r)=>{
+      f.x = c * DX;
+      f.y = top + (r + (rows-col.length)/2)*DY;
+    }));
+    width = Math.max(width,(columns.length-1)*DX+W);
+    top += rows*DY + 22;
+  }
+  if (stable) for (const f of visible) {
+    const anchor = union.files.get(f.path);
+    f.x=anchor.x;
+    f.y=anchor.y;
+  }
+  bounds = {w:width,h:top-22-DY+H};
+}
+function linkChange(a,b) {
+  return directed(linkChanges.get(JSON.stringify([a.path,b.path])));
+}
+function drawLinks() {
+  const layer = $("links"), seen = new Set(visible);
+  layer.replaceChildren();
+  const defs = svg("defs",{});
+  for (const [id, color] of [["hot","#7260d5"],["base","#8594af"],...Object.entries(colors)]) {
+    const m = svg("marker",{id,markerWidth:7,markerHeight:7,refX:6,refY:3.5,orient:"auto"});
+    m.append(svg("path",{d:"M0 0L7 3.5L0 7Z",fill:color}));
+    defs.append(m);
+  }
+  layer.append(defs);
+  for (const a of visible) for (const [b,edges] of a.out) {
+    const hot = a === selected || b === selected;
+    if (!seen.has(b) || (focused && !hot)) continue;
+    const dir = a.x < b.x ? 1 : -1;
+    const offset=focused && b.out.has(a) ? -dir*13 : 0;
+    const y1 = a.y+H/2+offset, y2 = b.y+H/2+offset;
+    const x1 = a.x+(dir>0?W:0), x2 = b.x+(dir>0?-6:W+6);
+    const bend = dir*Math.max(40,Math.abs(x2-x1)*.53);
+    let d = "M"+x1+" "+y1+" C"+(x1+bend)+" "+y1+" "+(x2-bend)+" "+y2+" "+x2+" "+y2;
+    if (!focused && (dir<0 || b.x-a.x>DX)) {
+      const off = Math.max(a.y,b.y)+H+18;
+      d = "M"+(a.x+W/2)+" "+(a.y+H)+" V"+off+" H"+(b.x+W/2)+" V"+(b.y+H+6);
+    }
+    const kind = comparing && linkChange(a,b);
+    const style = kind || (hot?"hot":"base");
+    const path = svg("path",{d,fill:"none",stroke:colors[kind] || (hot?"#7260d5":"#8594af"),
+      "stroke-width":hot||kind?2:1.6, "stroke-linejoin":"round","marker-end":"url(#"+style+")"});
+    if (kind==="removed") path.setAttribute("stroke-dasharray","5 4");
+    const t = svg("title",{});
+    t.textContent = a.path + " → " + b.path + " · " + edges.map(e=>e.kind).join(", ");
+    path.append(t);
+    layer.append(path);
+    if (kind) {
+      path.dataset.change=kind;
+      const pt=path.getPointAtLength(path.getTotalLength()/2);
+      const mark=svg("g",{transform:"translate("+pt.x+" "+pt.y+")"});
+      const text=svg("text",{"text-anchor":"middle",y:5,fill:colors[kind],"font-size":16,"font-weight":700});
+      text.textContent=labels[kind][0];
+      mark.append(svg("circle",{r:10,fill:"white",stroke:colors[kind]}),text);
+      layer.append(mark);
+    }
+  }
+}
+const canvas = $("canvas");
+function transform() {
+  $("world").style.transform = "translate("+x+"px,"+y+"px) scale("+scale+")";
+  $("scale").textContent = Math.round(scale*100)+"%";
+}
+function fit() {
+  if (listMode || !visible.length) return;
+  scale = Math.min(1.15,(canvas.clientWidth-48)/bounds.w,(canvas.clientHeight-102)/bounds.h);
+  scale = Math.max(.03, scale);
+  x = (canvas.clientWidth-bounds.w*scale)/2;
+  y = (canvas.clientHeight-50-bounds.h*scale)/2;
+  transform();
+}
+function zoom(k, cx=canvas.clientWidth/2, cy=canvas.clientHeight/2) {
+  if (!visible.length || listMode) return;
+  const next = Math.max(.03, Math.min(3,scale*k));
+  x = cx-(cx-x)*next/scale;
+  y = cy-(cy-y)*next/scale;
+  scale = next;
+  transform();
+}
+function showGraph() {
+  $("nodes").replaceChildren();
+  prepareGraph();
+  for (const f of visible) {
+    const b=moduleButton(f,"node");
+    b.style.left=f.x+"px";
+    b.style.top=f.y+"px";
+    b.onfocus=()=>{
+      if (!b.matches(":focus-visible")) return;
+      if (scale<.75 || x+f.x*scale<0 || x+(f.x+W)*scale>canvas.clientWidth ||
+          y+f.y*scale<0 || y+(f.y+H)*scale>canvas.clientHeight-58) {
+        scale=Math.max(.9,scale);
+        x=canvas.clientWidth/2-(f.x+W/2)*scale;
+        y=canvas.clientHeight/2-(f.y+H/2)*scale;
+        transform();
+      }
+    };
+    $("nodes").append(b);
+  }
+  drawLinks();
+  fit();
+}
+function query(){ return $("search").value.trim().toLowerCase(); }
+const chips = new Map();
+function buildChips() {
+  chips.clear();
+  $("filters").replaceChildren();
+  for (const layer of ["All", "Backend", "Frontend", "Data", "Worker", "Other"]) {
+    const total = layer==="All"?all.length:all.filter(f=>f.layer===layer).length;
+    if (layer!=="All" && !total) continue;
+    const b = el("button", layer==="All"?"All layers":layer,"chip "+layer.toLowerCase());
+    b.title = "Estimated from folder names";
+    b.append(el("span", total));
+    b.onclick=()=>{currentLayer=layer;refresh();};
+    $("filters").append(b);
+    chips.set(layer,b);
+  }
+}
+function resetFilters(){ $("search").value="";currentLayer="All"; }
+function matchingSide(f, preferred) {
+  if (!comparing || !f) return active;
+  // A shared path may contain the requested symbol in only one snapshot.
+  const matches = m => m.files.get(f.path)?.index.includes(query());
+  return matches(preferred) ? preferred : order.find(matches) || preferred;
+}
+function refresh(evidenceSide = proofSide || active) {
+  page = 0;
+  const q = query();
+  shown = all.filter(f=>(currentLayer==="All" || f.layer===currentLayer) && f.index.includes(q));
+  if (!shown.includes(selected)) selected = shown.reduce((a,b)=>!a||degree(b)>degree(a)?b:a,null);
+  for (const [key,b] of chips) b.setAttribute("aria-pressed",key===currentLayer);
+  $("listMode").setAttribute("aria-pressed",listMode);
+  $("mapMode").setAttribute("aria-pressed",!listMode);
+  $("list").hidden=!listMode;
+  canvas.hidden=listMode;
+  $("zoom").hidden=listMode || !shown.length;
+  $("empty").hidden=!!shown.length;
+  $("clear").hidden=!all.length;
+  $("message").textContent=all.length?"No matching modules":"No modules in this snapshot";
+  $("hint").hidden=listMode;
+  $("list").replaceChildren();
+  if (listMode) {
+    $("density").hidden=true;
+    $("nodes").replaceChildren();
+    $("links").replaceChildren();
+    $("count").textContent=shown.length+" of "+all.length+" modules";
+    const rows=document.createDocumentFragment();
+    for (const f of shown) {
+      const b=moduleButton(f,"row");
+      b.append(el("em",f.layer));
+      rows.append(b);
+    }
+    $("list").append(rows);
+  } else showGraph();
+  inspect(selected, matchingSide(selected,evidenceSide));
+}
+$("previous").onclick=()=>{page--;showGraph();};
+$("next").onclick=()=>{page++;showGraph();};
+$("densityMode").onclick=()=>{overview=!overview;page=0;showGraph();};
+$("listMode").onclick=()=>{listMode=true;refresh();};
+$("mapMode").onclick=()=>{listMode=false;refresh();};
+$("search").oninput=()=>refresh();
+$("clear").onclick=()=>{resetFilters();refresh();$("search").focus();};
+$("help").onclick=()=>$("helpTitle").closest("dialog").showModal();
+$("close").onclick=()=>$("helpTitle").closest("dialog").close();
+$("plus").onclick=()=>zoom(1.2);
+$("minus").onclick=()=>zoom(1/1.2);
+$("fit").onclick=fit;
+new ResizeObserver(fit).observe(canvas);
+canvas.addEventListener("wheel",e=>{
+  if (e.ctrlKey || e.metaKey) return;
+  e.preventDefault();
+  const rect=canvas.getBoundingClientRect();
+  zoom(e.deltaY<0?1.12:1/1.12,e.clientX-rect.left,e.clientY-rect.top);
+},{passive:false});
+let pan;
+canvas.onpointerdown=e=>{
+  if (e.button || !visible.length || e.target.closest("button")) return;
+  canvas.setPointerCapture(e.pointerId);
+  pan=[e.clientX-x,e.clientY-y];
+};
+canvas.onpointermove=e=>{
+  if (pan && canvas.hasPointerCapture(e.pointerId)) {x=e.clientX-pan[0];y=e.clientY-pan[1];transform();}
+};
+canvas.onlostpointercapture=()=>{pan=null;};
+document.addEventListener("keydown",e=>{
+  if (e.ctrlKey || e.altKey || e.metaKey || document.querySelector("dialog[open]")) return;
+  if (e.key==="Escape") {resetFilters();refresh();$("search").focus();return;}
+  if (e.target===$("search")) {
+    if(e.key==="Enter") focusSelection();
+    return;
+  }
+  const key=e.key.toLowerCase();
+  if (key==="/") {e.preventDefault();$("search").focus();}
+  else if (key==="l") {listMode=!listMode;refresh();focusSelection();}
+  else if (key==="e") document.querySelector("aside").focus();
+  else if (key==="+" || key==="=") zoom(1.2);
+  else if (key==="-") zoom(1/1.2);
+  else if (key==="0") fit();
+  else if (!listMode && visible.length && canvas.contains(e.target) && key.startsWith("arrow")) {
+    e.preventDefault();
+    x+=(key==="arrowleft"?45:key==="arrowright"?-45:0);
+    y+=(key==="arrowup"?45:key==="arrowdown"?-45:0);
+    transform();
+  }
+});
+switchVersion(comparing ? order[1] : order[0], comparing);
+</script>
+</body>
+</html>

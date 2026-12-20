@@ -1,0 +1,49 @@
+{
+  "name": "read-codebase",
+  "packages": {
+    "antigravity": {
+      "archive": "read-codebase-antigravity.zip",
+      "command": null,
+      "sha256": "c09152c970647010d66867af944bb2383621ed65e7579c18d6a2e89de924741c",
+      "skill": ".gemini/config/skills/read-codebase",
+      "trigger": "/read-codebase"
+    },
+    "claude-code": {
+      "archive": "read-codebase-claude-code.zip",
+      "command": null,
+      "sha256": "2897d3bda8367ff5fca5c8b90496d94575ae0ee015b4884d7a51bea9d96da0e1",
+      "skill": ".claude/skills/read-codebase",
+      "trigger": "/read-codebase"
+    },
+    "codex": {
+      "archive": "read-codebase-codex.zip",
+      "command": null,
+      "sha256": "12257f814ad7db06b380e7ce84897d4f186b29968c66a7dacd001685dcbeb5e0",
+      "skill": ".agents/skills/read-codebase",
+      "trigger": "$read-codebase"
+    },
+    "hermes": {
+      "archive": "read-codebase-hermes.zip",
+      "command": null,
+      "sha256": "2c0ef395330d6c6e02cac99414f8ca45eaac485aa55c6803a10bf36590fbc7a9",
+      "skill": ".hermes/skills/read-codebase",
+      "trigger": "/read-codebase"
+    },
+    "kiro": {
+      "archive": "read-codebase-kiro.zip",
+      "command": null,
+      "sha256": "20439b73e74cabb4d1c47aa3273cf03bc648900576f69b45096298fe822a359b",
+      "skill": ".kiro/skills/read-codebase",
+      "trigger": "/read-codebase"
+    },
+    "opencode": {
+      "archive": "read-codebase-opencode.zip",
+      "command": ".config/opencode/commands/read-codebase.md",
+      "sha256": "f733e96c57b5de02879483168e1444f0ed2b5b44b7ce2072ca498ba125a6d6a9",
+      "skill": ".config/opencode/skills/read-codebase",
+      "trigger": "/read-codebase"
+    }
+  },
+  "schema": 1,
+  "scope": "user"
+}

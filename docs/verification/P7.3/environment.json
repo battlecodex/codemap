@@ -1,0 +1,79 @@
+{
+  "schema": 1,
+  "phase": "P7.3",
+  "recorded_local_dates": ["2026-12-19", "2026-12-20"],
+  "resume": {
+    "interrupted": "10000 iteration 4, no complete sample published",
+    "date": "2026-12-20",
+    "rerun_from_empty_index": [4, 5],
+    "size": 10000,
+    "available_memory_kib": 2140528,
+    "runtime_and_benchmark_hashes_rechecked": true
+  },
+  "host": {
+    "os": "Windows 11 Pro 10.0.26300",
+    "cpu": "Intel Core i5-8365U @ 1.60 GHz",
+    "physical_cores": 4,
+    "logical_processors": 8,
+    "visible_memory_kib": 16587224,
+    "available_memory_kib_before_session": 1116864,
+    "storage": {
+      "model": "PC SN520 NVMe WDC 512GB",
+      "reported_bus": "RAID",
+      "filesystem": "NTFS",
+      "volume_bytes": 161884401664
+    }
+  },
+  "runtime": {
+    "python": "3.12.10 64-bit",
+    "sqlite": "3.49.1",
+    "tree-sitter": "0.27.0",
+    "tree-sitter-typescript": "0.23.2",
+    "run_tool_id": "read-codebase-p3.5",
+    "scripts_count": 39,
+    "scripts_sha256": "5a97ff2391d9cb4e5c766bae97e200250c834ca9370339ecbf06876e4962bab3",
+    "fixture_generator_sha256": "2d2f43eb89f2d743e4bf2eb6edd9370f38f59941dc84b88b16e5cbd4b2d19449",
+    "runner_sha256": "f22b12e573f502d73b8b386e665de0e21d58ff1adeb09a0ab6170d8456f5b95f",
+    "repeat_sha256": "c550f3cce91cfb97c3bac282045b588376a1f2e2c75edc97ef35704479c72981",
+    "worker_sha256": "278649a985d3c5dabf99971d8dcb59bdeabd39261c3f0b2cff897e449fac6b1c",
+    "diagnose_sha256": "2fcc1d1ba8381af5a9ae9411b502a0da83a188d6c97ddc985a14380e3740f5df"
+  },
+  "protocol": {
+    "sample_count_per_size": 5,
+    "sizes": [
+      100,
+      1000,
+      10000
+    ],
+    "language": "typescript",
+    "shape": "shared",
+    "seed": 71,
+    "profile": "structural",
+    "output": "markdown",
+    "git": false,
+    "process": "fresh per invocation",
+    "clock": "perf_counter_ns",
+    "os_cache": "uncontrolled, input verified before cold read",
+    "python_bytecode_writes": false,
+    "history": "fresh index and sources per round, serial P7.2 timeline",
+    "syntax_cache": "empty before cold read, populated for subsequent updates, invalidated by tsconfig.json",
+    "control": "separate empty index per changed input after all measurements",
+    "peak_memory_measured": true,
+    "peak_memory": "Windows PeakWorkingSetSize of Python CLI at completion",
+    "read_bytes": "Windows ReadTransferCount of Python CLI at completion",
+    "context_bytes": "captured Markdown stdout",
+    "ai_calls": 0,
+    "growth": {
+      "size": 100,
+      "updates": 100
+    },
+    "diagnosis": {
+      "size": 10000,
+      "order": [
+        "cold",
+        "noop",
+        "leaf"
+      ]
+    }
+  }
+}

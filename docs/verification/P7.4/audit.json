@@ -1,0 +1,76 @@
+{
+  "boundary": {
+    "directory_link": "junction",
+    "file_link": "skipped_winerror_1314",
+    "hardlinks_skipped": 1,
+    "invalid_paths_rejected": 3,
+    "redirected_export_rejected": true
+  },
+  "policy_controls": 6,
+  "recovery": {
+    "errors": [
+      "INCOMPLETE_INVENTORY",
+      "PARSE_ERROR"
+    ],
+    "preserved": "S001",
+    "recovered": "S002"
+  },
+  "schema": 1,
+  "timeline": {
+    "changed_parsed": 1,
+    "files": [
+      "exports/S001/graph.json",
+      "exports/S003/graph.json",
+      "index.sqlite",
+      "reports/S001-S003/graph.html",
+      "reports/S001/INDEX.md",
+      "reports/S001/graph.html",
+      "reports/S001/report.json",
+      "reports/S002/INDEX.md",
+      "reports/S002/report.json",
+      "reports/S003/INDEX.md",
+      "reports/S003/report.json"
+    ],
+    "markers_found": 0,
+    "matched_full": true,
+    "relations": {
+      "calls": {
+        "fn": 0,
+        "fp": 0,
+        "precision": 1,
+        "recall": 1,
+        "tp": 2
+      },
+      "declares": {
+        "fn": 0,
+        "fp": 0,
+        "precision": 1,
+        "recall": 1,
+        "tp": 4
+      },
+      "imports": {
+        "fn": 0,
+        "fp": 0,
+        "precision": 1,
+        "recall": 1,
+        "tp": 2
+      },
+      "reexports": {
+        "fn": 0,
+        "fp": 0,
+        "precision": 1,
+        "recall": 1,
+        "tp": 1
+      }
+    },
+    "rows": {
+      "active": 1,
+      "identity": 1,
+      "objects": 5,
+      "runs": 3,
+      "snapshots": 3,
+      "syntax_cache": 5
+    },
+    "unchanged_parsed": 0
+  }
+}

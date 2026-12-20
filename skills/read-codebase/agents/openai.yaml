@@ -1,0 +1,3 @@
+interface:
+  display_name: "Read Codebase"
+  short_description: "Inspect code structure, save snapshots and check index status"

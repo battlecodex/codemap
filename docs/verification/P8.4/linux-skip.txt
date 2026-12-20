@@ -1,0 +1,18 @@
+test_real_git_fixture_remains_unchanged (test_baseline.BaselineTests.test_real_git_fixture_remains_unchanged) ... skipped 'Git not installed'
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+OK (skipped=1)
+test_h09_real_git_uncommitted_untracked_and_branch_roundtrip (test_resilience.ResilienceTests.test_h09_real_git_uncommitted_untracked_and_branch_roundtrip) ... skipped 'needs Git and TypeScript parser'
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+OK (skipped=1)
+test_file_symlink (test_inventory.InventoryTests.test_file_symlink) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.003s
+
+OK

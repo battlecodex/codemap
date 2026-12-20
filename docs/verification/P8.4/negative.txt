@@ -1,0 +1,2 @@
+PASS rejected mismatched S003 graph in memory
+PASS reference file unchanged
